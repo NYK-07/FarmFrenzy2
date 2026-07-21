@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="780.0" prefWidth="1030.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.View.HomeController">
+   <children>
+      <ImageView fitHeight="780.0" fitWidth="1030.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/HomePage.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="exitBTN" layoutX="762.0" layoutY="704.0" mnemonicParsing="false" onMouseClicked="#exitApp" prefHeight="47.0" prefWidth="203.0" style="-fx-background-color: tr;" />
+      <Button fx:id="setNameBTN" layoutX="306.0" layoutY="460.0" mnemonicParsing="false" onMouseClicked="#setName" prefHeight="26.0" prefWidth="412.0" style="-fx-background-color: tr;" />
+      <Button layoutX="57.0" layoutY="706.0" mnemonicParsing="false" onMouseClicked="#goSetting" prefHeight="45.0" prefWidth="206.0" style="-fx-background-color: Tr;" />
+   </children>
+</AnchorPane>

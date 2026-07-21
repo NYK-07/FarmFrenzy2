@@ -7,13 +7,18 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class Main extends Application {
+    private static Stage mainStage;
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Loading.fxml"));
+        mainStage = stage;
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Loading.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Farm Frenzy 2");
-        stage.setScene(scene);
-        stage.show();
+        mainStage.setTitle("Farm Frenzy 2");
+        mainStage.setScene(scene);
+        mainStage.show();
+    }
+    public static void setScene(Scene scene) {
+        mainStage.setScene(scene);
     }
 }

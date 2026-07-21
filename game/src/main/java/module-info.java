@@ -2,6 +2,7 @@ module org.example.game {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.media;
+    requires jdk.compiler;
 
 
     opens org.example.game to javafx.fxml;
