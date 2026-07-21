@@ -3,6 +3,7 @@ module org.example.game {
     requires javafx.fxml;
     requires javafx.media;
     requires jdk.compiler;
+    requires java.sql;
 
 
     opens org.example.game to javafx.fxml;
