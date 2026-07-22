@@ -1,5 +1,7 @@
 package org.example.game.Model.Animals;
 
+import org.example.game.Model.Products.Product;
+
 public class DomesticAnimal extends  Animal{
     private Product production;
     private int hunger;
