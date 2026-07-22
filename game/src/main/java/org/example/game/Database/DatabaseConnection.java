@@ -18,5 +18,4 @@ public class DatabaseConnection {
             throw new SQLException("Cant connect to MySQL !",ex);
         }
     }
-
 }

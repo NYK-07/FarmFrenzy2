@@ -12,17 +12,17 @@ import java.io.IOException;
 
 public class ExitGameController {
 
-    private final AudioClip clickSound = new AudioClip(getClass().getResource("/Sounds/ButtonClick.mp3").toExternalForm());
+    Manager manager = Manager.getInstance();
 
     @FXML
     void Exit(MouseEvent event) {
-        clickSound.play();
+        manager.play_click_sound();
         Manager.exitGame();
     }
 
     @FXML
     void notExit(MouseEvent event) throws IOException {
-        clickSound.play();
+        manager.play_click_sound();
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Home.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         Main.setScene(scene);
