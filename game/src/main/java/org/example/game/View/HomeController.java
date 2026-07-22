@@ -54,6 +54,13 @@ public class HomeController {
     }
 
     @FXML
+    void goToLevels(MouseEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("LevelsMap.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
+    }
+
+    @FXML
     void setName(MouseEvent event) throws IOException {
         manager.play_click_sound();
 

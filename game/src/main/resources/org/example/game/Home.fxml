@@ -23,21 +23,22 @@
             <Font name="System Bold" size="26.0" />
          </font>
       </Label>
-      <ImageView fx:id="boxImage" fitHeight="363.0" fitWidth="485.0" layoutX="279.0" layoutY="313.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="boxImage" fitHeight="363.0" fitWidth="485.0" layoutX="279.0" layoutY="313.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="@../../../Images/SetName.png" />
          </image>
       </ImageView>
-      <Label fx:id="enterNameLabel" alignment="CENTER" layoutX="375.0" layoutY="372.0" prefHeight="116.0" prefWidth="287.0" text="Enter Your Name" textFill="#8e6d00">
+      <Label fx:id="enterNameLabel" alignment="CENTER" layoutX="375.0" layoutY="372.0" prefHeight="116.0" prefWidth="287.0" text="Enter Your Name" textFill="#8e6d00" visible="false">
          <font>
             <Font name="System Bold" size="32.0" />
          </font>
       </Label>
-      <TextField fx:id="firstNameLabel" alignment="CENTER" layoutX="348.0" layoutY="493.0" prefHeight="46.0" prefWidth="334.0" style="-fx-background-color: tr;" />
-      <ImageView fx:id="okBTN" fitHeight="150.0" fitWidth="200.0" layoutX="412.0" layoutY="562.0" onMouseClicked="#setFirstName" pickOnBounds="true" preserveRatio="true">
+      <TextField fx:id="firstNameLabel" alignment="CENTER" layoutX="348.0" layoutY="493.0" prefHeight="46.0" prefWidth="334.0" style="-fx-background-color: tr;" visible="false" />
+      <ImageView fx:id="okBTN" fitHeight="150.0" fitWidth="200.0" layoutX="412.0" layoutY="562.0" onMouseClicked="#setFirstName" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="@../../../Images/okBTN.png" />
          </image>
       </ImageView>
+      <Button layoutX="412.0" layoutY="514.0" mnemonicParsing="false" onMouseClicked="#goToLevels" prefHeight="46.0" prefWidth="200.0" style="-fx-background-color: tr;" />
    </children>
 </AnchorPane>
