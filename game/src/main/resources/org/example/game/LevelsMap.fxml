@@ -5,14 +5,43 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
 <AnchorPane prefHeight="780.0" prefWidth="1030.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.View.LevelsMapController">
    <children>
-      <ImageView fitHeight="780.0" fitWidth="1030.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="780.0" fitWidth="1030.0" layoutY="-7.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/LevelsMap.png" />
          </image>
       </ImageView>
       <Button layoutX="927.0" layoutY="715.0" mnemonicParsing="false" onMouseClicked="#goBackMenu" prefHeight="38.0" prefWidth="85.0" style="-fx-background-color: Tr;" />
+      <ImageView fx:id="level1" fitHeight="59.0" fitWidth="61.0" layoutX="372.0" layoutY="595.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="level2" fitHeight="59.0" fitWidth="61.0" layoutX="412.0" layoutY="634.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="level3" fitHeight="59.0" fitWidth="61.0" layoutX="451.0" layoutY="676.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="level4" fitHeight="59.0" fitWidth="61.0" layoutX="515.0" layoutY="637.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="level5" fitHeight="59.0" fitWidth="61.0" layoutX="568.0" layoutY="591.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="level6" fitHeight="59.0" fitWidth="61.0" layoutX="625.0" layoutY="545.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>
