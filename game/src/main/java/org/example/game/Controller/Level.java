@@ -2,6 +2,7 @@ package org.example.game.Controller;
 
 import org.example.game.Model.Animals.Animal;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Level {
@@ -15,6 +16,9 @@ public class Level {
         this.levelNumber = levelNumber;
         this.startCoins = startCoins;
         this.time = time;
+
+        missions = new ArrayList<>();
+        animals = new ArrayList<>();
     }
 
     public int getLevelNumber() {
@@ -38,13 +42,13 @@ public class Level {
     public List<Mission> getMissions() {
         return missions;
     }
-    public void addMissions(Mission mission) {
+    public void addMission(Mission mission) {
         missions.add(mission);
     }
     public List<Animal> getAnimals() {
         return animals;
     }
-    public void setAnimals(List<Animal> animals) {
-        this.animals = animals;
+    public void addAnimals(Animal animal) {
+        animals.add(animal);
     }
 }

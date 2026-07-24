@@ -7,7 +7,7 @@ public class Chicken extends DomesticAnimal {
     private static final String picture = "/Images/Chicken.png";
 
     public Chicken() {
-        super("Chicken",movementSpeed,picture,);
+        super("Chicken",movementSpeed,picture);
     }
 
 }

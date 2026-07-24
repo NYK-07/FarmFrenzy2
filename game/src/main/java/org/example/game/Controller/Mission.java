@@ -10,4 +10,11 @@ public class Mission {
         this.product = product;
         this.productCount = productCount;
     }
+
+    public MissionProductType getProduct() {
+        return product;
+    }
+    public int getProductCount() {
+        return productCount;
+    }
 }
