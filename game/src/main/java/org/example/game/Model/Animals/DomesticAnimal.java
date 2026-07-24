@@ -2,14 +2,13 @@ package org.example.game.Model.Animals;
 
 import org.example.game.Model.Products.Product;
 
-public class DomesticAnimal extends  Animal{
+public abstract class DomesticAnimal extends  Animal{
     private Product production;
     private int hunger;
 
-    public DomesticAnimal(String name, double movementSpeed, String picture, Product product) {
+    public DomesticAnimal(String name, double movementSpeed, String picture) {
         super(name, movementSpeed, picture);
         this.hunger = 0;
-        this.production = product;
     }
 
     @Override
