@@ -1,12 +1,12 @@
 package org.example.game.Controller;
 
-import org.example.game.Model.Products.ProductType;
+import org.example.game.Model.Products.MissionProductType;
 
 public class Mission {
-    private ProductType product;
+    private MissionProductType product;
     private int productCount;
 
-    public Mission(ProductType product, int productCount) {
+    public Mission(MissionProductType product, int productCount) {
         this.product = product;
         this.productCount = productCount;
     }
