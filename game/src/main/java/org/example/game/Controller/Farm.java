@@ -1,0 +1,66 @@
+package org.example.game.Controller;
+
+import org.example.game.Main;
+import org.example.game.Model.Animals.DomesticAnimal;
+import org.example.game.Model.Grass;
+import org.example.game.Model.Location;
+
+public class Farm {
+    private Grass[][] grassGrid = new Grass[5][6];
+    private DomesticAnimal[][] animalGrid = new DomesticAnimal[5][6];
+
+    public boolean isCenter(int row, int col) {
+        return row >= 1 && row <= 3 && col >= 2 && col<=3;
+    }
+
+    public boolean plantGrass(int row, int col) {
+        if(!isCenter(row,col)) return false;
+        if(grassGrid[row][col] != null) return false;
+
+        grassGrid[row][col] = new Grass(new Location(row,col));
+        return true;
+    }
+    public void removeGrass(int row, int col) {
+        grassGrid[row][col] = null;
+    }
+
+    public boolean placeAnimal(int row, int col, DomesticAnimal animal) {
+        if(isCenter(row,col)) return false;
+        if(animalGrid[row][col] != null) return false;
+
+        animalGrid[row][col] = animal;
+        return true;
+    }
+    public void removeAnimal(int row, int col) {
+        animalGrid[row][col] = null;
+    }
+
+    public Location findNearestGrass(int animalRow, int animalCol) {
+        Location nearest = null;
+        double minDis = 2000;
+
+        for(int r=1; r<=3; r++) {
+            for(int c=2; c<=3; c++) {
+                Grass g = grassGrid[r][c];
+
+                if(g!=null && !g.isDead()) {
+
+                    double distance = Math.sqrt(Math.abs(animalRow - r) + Math.abs(animalCol - c));
+
+                    if(distance < minDis) {
+                        minDis = distance;
+                        nearest = new Location(r,c);
+                    }
+                }
+            }
+        }
+        return nearest;
+    }
+
+    public static double toPixelX(int col) {
+        return 220 + 30 + (col*100);
+    }
+    public static double toPixelY(int row) {
+        return 260 + 15 + (row*60);
+    }
+}
