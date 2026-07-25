@@ -57,6 +57,13 @@ public class Farm {
         return nearest;
     }
 
+    public Grass getGrassAt(int row, int col) {
+        return grassGrid[row][col];
+    }
+    public DomesticAnimal getAnimalAt(int row, int col) {
+        return animalGrid[row][col];
+    }
+
     public static double toPixelX(int col) {
         return 220 + 30 + (col*100);
     }

@@ -1,5 +1,8 @@
 package org.example.game.Model.Animals;
 
+import org.example.game.Controller.Farm;
+import org.example.game.Model.Location;
+
 abstract public class Animal {
     private int ID;
     private static int IDcounter = 1;
@@ -7,18 +10,21 @@ abstract public class Animal {
     private double movementSpeed;
     private String picture;
     private AnimalState currentState;
+    private Location currentLocation;
 
-    public Animal(String name, double movementSpeed, String picture) {
+    public Animal(String name, double movementSpeed, String picture, Location currentLocation) {
         this.ID = IDcounter++;
         this.name = name;
         this.movementSpeed = movementSpeed;
         this.picture = picture;
+        this.currentState = AnimalState.IDLE;
+        this.currentLocation = currentLocation;
     }
 
     public void changeState(AnimalState state) {
         this.currentState = state;
     }
-    public abstract void move();
+    public abstract void move(Farm farm);
 
     public String getName() {
         return name;
@@ -43,5 +49,11 @@ abstract public class Animal {
     }
     public void setCurrentState(AnimalState currentState) {
         this.currentState = currentState;
+    }
+    public Location getCurrentLocation() {
+        return currentLocation;
+    }
+    public void setCurrentLocation(Location currentLocation) {
+        this.currentLocation = currentLocation;
     }
 }

@@ -1,22 +1,86 @@
 package org.example.game.Model.Animals;
 
+import org.example.game.Controller.Farm;
+import org.example.game.Model.Grass;
+import org.example.game.Model.Location;
 import org.example.game.Model.Products.Product;
 
 public abstract class DomesticAnimal extends  Animal{
     private Product production;
     private int hunger;
+    private Location firstLocation;
+    private Location targetLocation;
 
-    public DomesticAnimal(String name, double movementSpeed, String picture) {
-        super(name, movementSpeed, picture);
+    public DomesticAnimal(String name, double movementSpeed, String picture, Location firstLocation) {
+        super(name, movementSpeed, picture, firstLocation);
+        this.firstLocation = firstLocation;
+        this.targetLocation = null;
         this.hunger = 0;
     }
 
     @Override
-    public void move() {
+    public void move(Farm farm) {
+        if (getCurrentState() == AnimalState.DEAD) return;
+        updateHunger(farm);
+        if (getCurrentState() == AnimalState.DEAD) return;
+        if (targetLocation == null) return;
 
+        changeState(AnimalState.WALKING);
+        Location current = getCurrentLocation();
+        int row = Integer.compare(targetLocation.getRow(), current.getRow());
+        int col = Integer.compare(targetLocation.getCol(), current.getCol());
+
+        if (row != 0) {
+            current.setRow(current.getRow() + row);
+        } else if (col != 0) {
+            current.setCol(current.getCol() + col);
+        }
+
+        if (getCurrentLocation().equals(targetLocation)) {
+            afterArrive(farm);
+        }
+    }
+    private void updateHunger(Farm farm) {
+        hunger += 10;
+
+        if(hunger >= 100) {
+            changeState(AnimalState.DEAD);
+            return;
+        }
+        if(hunger >= 60 && getCurrentState()==AnimalState.IDLE) {
+            changeState(AnimalState.HUNGRY);
+            targetLocation = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
+        }
+    }
+    private void afterArrive(Farm farm) {
+        if(!getCurrentLocation().equals(firstLocation)) {
+            Grass grass = farm.getGrassAt(targetLocation.getRow(), targetLocation.getCol());
+            if(grass != null) {
+                feed(grass);
+                if(grass.isDead()) {
+                    farm.removeGrass(targetLocation.getRow(),targetLocation.getCol());
+                }
+            }
+            targetLocation = firstLocation;
+        } else {
+            changeState(AnimalState.IDLE);
+            targetLocation = null;
+        }
     }
 
-    //یادم باشه متد هاشو بزارم
+    public void feed(Grass grass) {
+        changeState(AnimalState.EATING);
+        grass.eating();
+        this.hunger = 0;
+    }
+
+    public void produceProduct() {
+        changeState(AnimalState.PRODUCING);
+        this.production = createProduct();
+    }
+    protected abstract Product createProduct();
+
+
 
     public int getHunger() {
         return hunger;
@@ -29,5 +93,17 @@ public abstract class DomesticAnimal extends  Animal{
     }
     public void setProduction(Product production) {
         this.production = production;
+    }
+    public Location getTargetLocation() {
+        return targetLocation;
+    }
+    public void setTargetLocation(Location targetLocation) {
+        this.targetLocation = targetLocation;
+    }
+    public Location getFirstLocation() {
+        return firstLocation;
+    }
+    public void setFirstLocation(Location firstLocation) {
+        this.firstLocation = firstLocation;
     }
 }
