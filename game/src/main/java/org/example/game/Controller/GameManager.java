@@ -46,6 +46,7 @@ public class GameManager {
     }
 
 
+
     public Level getCurrentLevel() {
         return currentLevel;
     }
