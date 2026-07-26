@@ -4,10 +4,19 @@ import org.example.game.Main;
 import org.example.game.Model.Animals.DomesticAnimal;
 import org.example.game.Model.Grass;
 import org.example.game.Model.Location;
+import org.example.game.Model.WaterWell;
 
 public class Farm {
     private Grass[][] grassGrid = new Grass[5][6];
     private DomesticAnimal[][] animalGrid = new DomesticAnimal[5][6];
+    private final WaterWell waterWell;
+
+    public Farm() {
+        this.waterWell = new WaterWell();
+    }
+    public WaterWell getWaterWell() {
+        return waterWell;
+    }
 
     public boolean isCenter(int row, int col) {
         return row >= 1 && row <= 3 && col >= 2 && col<=3;
