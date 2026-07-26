@@ -1,6 +1,8 @@
 package org.example.game.Model.Machines;
 
 import javafx.application.Platform;
+import org.example.game.Controller.Farm;
+import org.example.game.Model.Location;
 import org.example.game.Model.Products.Egg;
 import org.example.game.Model.Products.EggPowder;
 
@@ -14,9 +16,11 @@ public class EggPowderMachine extends Machine{
     private final ExecutorService executor = Executors.newFixedThreadPool(1);
     private final Queue<Egg> inputQueue = new LinkedList<>();
     private boolean isRunning = false;
+    private Farm farm;
 
-    public EggPowderMachine() {
+    public EggPowderMachine(Farm farm) {
         super("EggPowderMachine",10000,5,"/Images/EggPowderMachine.png");
+        this.farm = farm;
     }
 
     public synchronized boolean addInput(Egg egg) {
@@ -53,10 +57,16 @@ public class EggPowderMachine extends Machine{
                 Thread.currentThread().interrupt();
                 return;
             }
+
             EggPowder output = new EggPowder();
 
             Platform.runLater(() -> {
-                //اسپان شدنش توی مپ رو اینجا باید بنویسم
+                int row = getLocation().getRow();
+                int col = getLocation().getCol() + 1;
+
+                if(farm.placeProduct(output,row,col)) {
+                    output.spawn(new Location(row,col),() -> farm.removeProduct(row,col));
+                }
             });
         }
     }

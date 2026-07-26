@@ -4,11 +4,13 @@ import org.example.game.Main;
 import org.example.game.Model.Animals.DomesticAnimal;
 import org.example.game.Model.Grass;
 import org.example.game.Model.Location;
+import org.example.game.Model.Products.Product;
 import org.example.game.Model.WaterWell;
 
 public class Farm {
     private Grass[][] grassGrid = new Grass[5][6];
     private DomesticAnimal[][] animalGrid = new DomesticAnimal[5][6];
+    private Product[][] productGrid = new Product[5][6];
     private final WaterWell waterWell;
 
     public Farm() {
@@ -44,6 +46,15 @@ public class Farm {
         animalGrid[row][col] = null;
     }
 
+    public boolean placeProduct(Product product, int row, int col) {
+        if(productGrid[row][col] != null) return false;
+        productGrid[row][col] = product;
+        return true;
+    }
+    public void removeProduct(int row, int col) {
+        productGrid[row][col] = null;
+    }
+
     public Location findNearestGrass(int animalRow, int animalCol) {
         Location nearest = null;
         double minDis = 2000;
@@ -71,6 +82,9 @@ public class Farm {
     }
     public DomesticAnimal getAnimalAt(int row, int col) {
         return animalGrid[row][col];
+    }
+    public Product getProductAt(int row, int col) {
+        return productGrid[row][col];
     }
 
     public static double toPixelX(int col) {

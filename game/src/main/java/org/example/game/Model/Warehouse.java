@@ -42,6 +42,6 @@ public class Warehouse {
     }
 
     public List<Product> getItems() {
-        return items;
+        return new ArrayList<>(items);
     }
 }

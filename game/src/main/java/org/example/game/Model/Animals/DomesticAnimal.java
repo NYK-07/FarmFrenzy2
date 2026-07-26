@@ -74,9 +74,17 @@ public abstract class DomesticAnimal extends  Animal{
         this.hunger = 0;
     }
 
-    public void produceProduct() {
+    public void produceProduct(Farm farm) {
         changeState(AnimalState.PRODUCING);
         this.production = createProduct();
+
+        int row = getCurrentLocation().getRow();
+        int col = getCurrentLocation().getCol();
+        farm.placeProduct(this.production,row,col);
+        this.production.spawn(getCurrentLocation(), () -> {
+            farm.removeProduct(row,col);
+        });
+        changeState(AnimalState.IDLE);
     }
     protected abstract Product createProduct();
 

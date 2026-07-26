@@ -1,5 +1,7 @@
 package org.example.game.Model.Machines;
 
+import org.example.game.Model.Location;
+
 public abstract class Machine {
     private int ID;
     private static int IDcounter = 1;
@@ -8,6 +10,7 @@ public abstract class Machine {
     private int processingTime;
     private int processingCapacity;
     private String picture;
+    private Location location;
 
     public Machine(String deviceName, int processingTime, int processingCapacity, String picture) {
         this.ID = IDcounter++;
@@ -54,5 +57,11 @@ public abstract class Machine {
     }
     public int getID() {
         return ID;
+    }
+    public Location getLocation() {
+        return location;
+    }
+    public void setLocation(Location location) {
+        this.location = location;
     }
 }
