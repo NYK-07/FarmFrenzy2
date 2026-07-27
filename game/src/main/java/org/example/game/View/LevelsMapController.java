@@ -5,9 +5,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import org.example.game.Controller.GameManager;
+import org.example.game.Database.Repository;
 import org.example.game.Main;
 
 import java.io.IOException;
+import java.util.List;
 
 public class LevelsMapController {
 
@@ -34,6 +37,26 @@ public class LevelsMapController {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Home.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         Main.setScene(scene);
+    }
+
+    @FXML
+    void level1(MouseEvent event) {
+        GameManager.currentLevelCounter = 1;
+        GameManager.getInstance().startLevel(1);
+    }
+
+    List<ImageView> levelImages;
+    @FXML
+    public void initialize() {
+        int maxLevel = Repository.getInstance().getMxLevel();
+
+        levelImages = List.of(level1,level2,level3,level4,level5,level6);
+        for(ImageView i : levelImages) {
+            i.setVisible(false);
+        }
+        for(int i=0; i<maxLevel; i++) {
+            levelImages.get(i).setVisible(true);
+        }
     }
 
 }

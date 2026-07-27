@@ -13,34 +13,34 @@
          </image>
       </ImageView>
       <Button layoutX="927.0" layoutY="715.0" mnemonicParsing="false" onMouseClicked="#goBackMenu" prefHeight="38.0" prefWidth="85.0" style="-fx-background-color: Tr;" />
-      <ImageView fx:id="level1" fitHeight="59.0" fitWidth="61.0" layoutX="372.0" layoutY="595.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="level1" fitHeight="59.0" fitWidth="61.0" layoutX="372.0" layoutY="595.0" onMouseClicked="#level1" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+            <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
       <ImageView fx:id="level2" fitHeight="59.0" fitWidth="61.0" layoutX="412.0" layoutY="634.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+            <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
       <ImageView fx:id="level3" fitHeight="59.0" fitWidth="61.0" layoutX="451.0" layoutY="676.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+            <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
       <ImageView fx:id="level4" fitHeight="59.0" fitWidth="61.0" layoutX="515.0" layoutY="637.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+            <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
       <ImageView fx:id="level5" fitHeight="59.0" fitWidth="61.0" layoutX="568.0" layoutY="591.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+            <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
       <ImageView fx:id="level6" fitHeight="59.0" fitWidth="61.0" layoutX="625.0" layoutY="545.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../../../../../Downloads/Telegram%20Desktop/new_node.png" />
+            <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
    </children>

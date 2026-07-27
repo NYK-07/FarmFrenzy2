@@ -76,4 +76,34 @@ public class Repository {
             return "user123";
         }
     }
+
+    public void setMaxLevel(int maxLevel) {
+        String cmd = "INSERT INTO info (maxLevel) VALUES (?)";
+
+        try(Connection con = DatabaseConnection.getConnection()) {
+            PreparedStatement s = con.prepareStatement(cmd);
+            s.setInt(1,maxLevel);
+
+            s.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("cant insert player maxLevel in DB.");
+        }
+    }
+
+    public int getMxLevel() {
+        String cmd = "SELECT maxLevel FROM info WHERE ID = 1";
+
+        try(Connection con = DatabaseConnection.getConnection()) {
+            PreparedStatement s = con.prepareStatement(cmd);
+
+            ResultSet rs = s.executeQuery();
+            if(rs.next()) {
+                return rs.getInt("maxLevel");
+            }
+            return 0;
+        } catch (SQLException ex) {
+            System.out.println("cant select maxLevel of user.");
+            return 0;
+        }
+    }
 }

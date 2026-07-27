@@ -15,6 +15,9 @@ public class GameManager {
     private int currentCoins;
     private int currentTime;
 
+    public static int currentLevelCounter;
+    public static int maxLevel;
+
 
     public GameManager() {
         levelManager = new LevelManager();
@@ -22,6 +25,7 @@ public class GameManager {
 
     public void startLevel(int levelNumber) {
         currentLevel = levelManager.getLevel(levelNumber);
+        currentLevelCounter = levelNumber;
 
         if(currentLevel == null) return;
 

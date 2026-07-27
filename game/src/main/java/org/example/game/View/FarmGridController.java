@@ -22,6 +22,11 @@ public class FarmGridController {
     }
 
     @FXML
+    void warehouse(MouseEvent event) {
+
+    }
+
+    @FXML
     public void initialize() {
 
     }
