@@ -40,9 +40,12 @@ public class LevelsMapController {
     }
 
     @FXML
-    void level1(MouseEvent event) {
+    void level1(MouseEvent event) throws IOException {
         GameManager.currentLevelCounter = 1;
         GameManager.getInstance().startLevel(1);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("FarmGrid.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
     }
 
     List<ImageView> levelImages;

@@ -83,7 +83,14 @@ public class FarmGridController {
         int total = gameManager.getCurrentLevel().getTime();
         int totalMin = total / 60;
         int totalSec = total % 60;
-        totalTimeLabel.setText(totalMin + " : " + totalSec);
+        String min = String.valueOf(totalMin);
+        String sec = String.valueOf(totalSec);
+        if(totalMin < 10) {
+            min = "0" + totalMin;
+        }else if(totalSec <= 10) {
+            sec = "0" + totalSec;
+        }
+        totalTimeLabel.setText(min + " : " + sec);
     }
 
     private void TimeLoop() {
@@ -103,7 +110,14 @@ public class FarmGridController {
         int total = gameManager.getCurrentTime();
         int min = total / 60;
         int sec = total % 60;
-        nowTimeLabel.setText(min + " : " + sec);
+        String minn = String.valueOf(min);
+        String secc = String.valueOf(sec);
+        if(min < 10) {
+            minn = "0" + min;
+        }else if(sec < 10) {
+            secc = "0" + sec;
+        }
+        nowTimeLabel.setText(minn + " : " + secc);
     }
     private void updateCoinLabel() {
         coinLabel.setText(String.valueOf(gameManager.getCurrentCoins()));
