@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane fx:id="pane" prefHeight="780.0" prefWidth="1030.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.View.FarmGridController">
    <children>
@@ -49,5 +51,35 @@
          </image>
       </ImageView>
       <Button layoutX="362.0" layoutY="606.0" mnemonicParsing="false" onMouseClicked="#warehouse" prefHeight="133.0" prefWidth="182.0" style="-fx-background-color: Tr;" />
+      <ImageView fitHeight="120.0" fitWidth="215.0" layoutX="817.0" layoutY="662.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/aim_button.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="44.0" fitWidth="100.0" layoutX="929.0" layoutY="729.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/lenta_gold.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="39.0" fitWidth="37.0" layoutX="824.0" layoutY="732.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/clock.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="totalTimeLabel" alignment="CENTER" layoutX="947.0" layoutY="734.0" prefHeight="30.0" prefWidth="62.0" text="00 : 00" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="nowTimeLabel" alignment="CENTER" layoutX="861.0" layoutY="735.0" prefHeight="25.0" prefWidth="70.0" text="00 : 00" textFill="#ffcc00">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label fx:id="coinLabel" alignment="CENTER" layoutX="650.0" layoutY="52.0" prefHeight="30.0" prefWidth="112.0" text="0" textFill="#ffcc00">
+         <font>
+            <Font name="System Bold" size="23.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

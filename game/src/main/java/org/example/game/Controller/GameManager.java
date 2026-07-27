@@ -1,5 +1,9 @@
 package org.example.game.Controller;
 
+import org.example.game.Database.DatabaseConnection;
+import org.example.game.Model.Animals.Animal;
+import org.example.game.Model.Animals.DomesticAnimal;
+
 public class GameManager {
     private static GameManager instance;
     public static GameManager getInstance(){
@@ -18,6 +22,8 @@ public class GameManager {
     public static int currentLevelCounter;
     public static int maxLevel;
 
+    private Farm currentFarm;
+
 
     public GameManager() {
         levelManager = new LevelManager();
@@ -31,6 +37,12 @@ public class GameManager {
 
         currentCoins = currentLevel.getStartCoins();
         currentTime = currentLevel.getTime();
+        currentFarm = new Farm();
+
+        for(Animal animal : currentLevel.getAnimals()) {
+            if(animal instanceof DomesticAnimal)
+                currentFarm.placeAnimal(animal.getCurrentLocation().getRow(),animal.getCurrentLocation().getCol(),(DomesticAnimal) animal);
+        }
     }
 
     public void addCoins(int amount) {
@@ -59,5 +71,8 @@ public class GameManager {
     }
     public int getCurrentTime() {
         return currentTime;
+    }
+    public Farm getCurrentFarm() {
+        return currentFarm;
     }
 }
