@@ -25,7 +25,10 @@ public abstract class DomesticAnimal extends  Animal{
         if (getCurrentState() == AnimalState.DEAD) return;
         updateHunger(farm);
         if (getCurrentState() == AnimalState.DEAD) return;
-        if (targetLocation == null) return;
+        if (targetLocation == null) {
+            updateProduction(farm);
+            return;
+        }
 
         changeState(AnimalState.WALKING);
         Location current = getCurrentLocation();
@@ -43,15 +46,19 @@ public abstract class DomesticAnimal extends  Animal{
         }
     }
     private void updateHunger(Farm farm) {
-        hunger += 10;
+        hunger += 3;
 
         if(hunger >= 100) {
             changeState(AnimalState.DEAD);
             return;
         }
         if(hunger >= 60 && getCurrentState()==AnimalState.IDLE) {
-            changeState(AnimalState.HUNGRY);
-            targetLocation = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
+            if(getCurrentState() == AnimalState.IDLE) {
+                changeState(AnimalState.HUNGRY);
+            }
+            if(getCurrentState() == AnimalState.HUNGRY && targetLocation == null) {
+                targetLocation = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
+            }
         }
     }
     private void afterArrive(Farm farm) {

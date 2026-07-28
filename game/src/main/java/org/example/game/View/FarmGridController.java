@@ -176,7 +176,7 @@ public class FarmGridController {
             image.setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getRow()));
 
             pane.getChildren().add(image);
-
+            animalImageViews.put(da, image);
         }
     }
 
