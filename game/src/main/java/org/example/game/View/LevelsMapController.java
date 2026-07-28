@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import org.example.game.Controller.GameManager;
+import org.example.game.Controller.Manager;
 import org.example.game.Database.Repository;
 import org.example.game.Main;
 
@@ -34,6 +35,8 @@ public class LevelsMapController {
 
     @FXML
     void goBackMenu(MouseEvent event) throws IOException {
+        Manager.getInstance().stopGameMusic();
+        Manager.getInstance().playBackgroundMusic();
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Home.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         Main.setScene(scene);

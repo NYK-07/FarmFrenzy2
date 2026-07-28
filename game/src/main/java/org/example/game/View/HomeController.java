@@ -59,6 +59,9 @@ public class HomeController {
 
     @FXML
     void goToLevels(MouseEvent event) throws IOException {
+        manager.play_click_sound();
+        manager.stopBackgroundMusic();
+        manager.playGameMusic();
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("LevelsMap.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         Main.setScene(scene);

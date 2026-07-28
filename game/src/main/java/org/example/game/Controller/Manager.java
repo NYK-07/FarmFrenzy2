@@ -35,9 +35,37 @@ public class Manager {
         musicPlayer.setVolume(0.5);
         musicPlayer.play();
     }
+    public void stopBackgroundMusic() {
+        if(musicPlayer != null) {
+            musicPlayer.stop();
+            musicPlayer.dispose();
+            musicPlayer = null;
+        }
+    }
     public void setMusicVolume(double volume) {
         if(musicPlayer != null) {
             musicPlayer.setVolume(volume);
+        }
+        if(gameMusicPlayer != null) {
+            gameMusicPlayer.setVolume(volume);
+        }
+    }
+
+    private MediaPlayer gameMusicPlayer;
+    public void playGameMusic() {
+        if(gameMusicPlayer != null) return;
+
+        Media media = new Media(getClass().getResource("/Sounds/3-02. Game Music (Farm Frenzy 2).mp3").toExternalForm());
+        gameMusicPlayer = new MediaPlayer(media);
+        gameMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        gameMusicPlayer.setVolume(0.5);
+        gameMusicPlayer.play();
+    }
+    public void stopGameMusic() {
+        if(gameMusicPlayer != null) {
+            gameMusicPlayer.stop();
+            gameMusicPlayer.dispose();
+            gameMusicPlayer = null;
         }
     }
 }
