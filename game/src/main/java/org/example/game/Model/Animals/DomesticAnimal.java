@@ -10,6 +10,8 @@ public abstract class DomesticAnimal extends  Animal{
     private int hunger;
     private Location firstLocation;
     private Location targetLocation;
+    private static final int productionPerFeedTime = 2;
+    private int feedCounter = 0;
 
     public DomesticAnimal(String name, double movementSpeed, String picture, Location firstLocation) {
         super(name, movementSpeed, picture, firstLocation);
@@ -74,12 +76,28 @@ public abstract class DomesticAnimal extends  Animal{
         this.hunger = 0;
     }
 
+    private void updateProduction(Farm farm) {
+        int row = getCurrentLocation().getRow();
+        int col = getCurrentLocation().getCol();
+
+        if(farm.getProductAt(row,col) != null) return;
+
+        feedCounter++;
+        if(feedCounter >= productionPerFeedTime) {
+            produceProduct(farm);
+            feedCounter = 0;
+        }
+    }
+
     public void produceProduct(Farm farm) {
+        int row = getCurrentLocation().getRow();
+        int col = getCurrentLocation().getCol();
+
+        if(farm.getProductAt(row,col) != null) return;
+
         changeState(AnimalState.PRODUCING);
         this.production = createProduct();
 
-        int row = getCurrentLocation().getRow();
-        int col = getCurrentLocation().getCol();
         farm.placeProduct(this.production,row,col);
         this.production.spawn(getCurrentLocation(), () -> {
             farm.removeProduct(row,col);

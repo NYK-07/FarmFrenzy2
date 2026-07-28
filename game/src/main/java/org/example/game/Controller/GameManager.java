@@ -3,6 +3,7 @@ package org.example.game.Controller;
 import org.example.game.Database.DatabaseConnection;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.DomesticAnimal;
+import org.example.game.Model.Warehouse;
 
 public class GameManager {
     private static GameManager instance;
@@ -23,6 +24,7 @@ public class GameManager {
     public static int maxLevel;
 
     private Farm currentFarm;
+    private Warehouse currentWarehouse;
 
 
     public GameManager() {
@@ -38,6 +40,7 @@ public class GameManager {
         currentCoins = currentLevel.getStartCoins();
         currentTime = currentLevel.getTime();
         currentFarm = new Farm();
+        currentWarehouse = new Warehouse();
 
         for(Animal animal : currentLevel.getAnimals()) {
             if(animal instanceof DomesticAnimal)
@@ -74,5 +77,8 @@ public class GameManager {
     }
     public Farm getCurrentFarm() {
         return currentFarm;
+    }
+    public Warehouse getCurrentWarehouse() {
+        return currentWarehouse;
     }
 }

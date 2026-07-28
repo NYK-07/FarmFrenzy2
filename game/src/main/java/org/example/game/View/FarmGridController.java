@@ -1,11 +1,13 @@
 package org.example.game.View;
 
+import com.google.protobuf.TypeOrBuilder;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -16,12 +18,13 @@ import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import org.example.game.Controller.Farm;
 import org.example.game.Controller.GameManager;
-import org.example.game.Database.DatabaseConnection;
 import org.example.game.Main;
 import org.example.game.Model.Animals.Animal;
+import org.example.game.Model.Animals.AnimalState;
 import org.example.game.Model.Animals.DomesticAnimal;
 import org.example.game.Model.Grass;
 import org.example.game.Model.Location;
+import org.example.game.Model.Products.Product;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -33,28 +36,29 @@ public class FarmGridController {
 
     @FXML
     private GridPane farmGrid;
-
+    @FXML
+    private GridPane animalGridWare;
+    @FXML
+    private GridPane productGridWare;
     @FXML
     private Label nowTimeLabel;
-
     @FXML
     private Label totalTimeLabel;
-
     @FXML
     private Label coinLabel;
-
     @FXML
     private ImageView arrow;
-
     @FXML
     private AnchorPane pane;
-
     @FXML
     private AnchorPane menuPane;
+    @FXML
+    private AnchorPane warehousePane;
 
     @FXML
     void menuBTN(MouseEvent event) {
         menuPane.setVisible(true);
+        menuPane.toFront();
 
         if(gameloop != null) gameloop.pause();
         if(timeloop != null) timeloop.pause();
@@ -96,7 +100,36 @@ public class FarmGridController {
 
     @FXML
     void warehouse(MouseEvent event) {
+        warehousePane.setVisible(true);
+        warehousePane.toFront();
+        if(gameloop != null) gameloop.pause();
+        if(timeloop != null) timeloop.pause();
 
+        loadWarehouseAnimals();
+        loadWarehouseProducts();
+    }
+
+    private List<Product> sellsProducts = new ArrayList<>();
+    @FXML
+    void saveWarehouse(MouseEvent event) {
+        int totalSell = 0;
+        for(Product pr : sellsProducts) {
+            totalSell += gameManager.getCurrentWarehouse().sell(pr);
+        }
+        gameManager.addCoins(totalSell);
+        coinLabel.setText(String.valueOf(gameManager.getCurrentLevel().getStartCoins()));
+        closeWarehouse();
+    }
+
+    @FXML
+    void cancelWarehouse(MouseEvent event) {
+        closeWarehouse();
+    }
+    private void closeWarehouse() {
+        sellsProducts.clear();
+        warehousePane.setVisible(false);
+        if (gameloop != null) gameloop.play();
+        if (timeloop != null) timeloop.play();
     }
 
     @FXML
@@ -105,9 +138,12 @@ public class FarmGridController {
     }
 
     private GameManager gameManager;
+
     private Farm farm;
     private Map<DomesticAnimal, ImageView> animalImageViews = new HashMap<>();
     private Map<Grass, ImageView> grassImageViews = new HashMap<>();
+    private Map<Product, ImageView> productImageViews = new HashMap<>();
+    private Map<Product, Integer> warehouseProducts = new HashMap<>();
     private Timeline gameloop;
     private Timeline timeloop;
 
@@ -118,6 +154,7 @@ public class FarmGridController {
 
         arrow.setOpacity(0);
         menuPane.setVisible(false);
+        coinLabel.setText(String.valueOf(gameManager.getCurrentLevel().getStartCoins()));
 
         loadAnimals();
         loadTotalTime();
@@ -141,6 +178,18 @@ public class FarmGridController {
 
         }
     }
+
+    private void loadProduct(Product product, int row, int col) {
+        ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
+        image.setFitWidth(40);
+        image.setFitHeight(40);
+        image.setLayoutX(Farm.toPixelX(col));
+        image.setLayoutY(Farm.toPixelY(row));
+
+        pane.getChildren().add(image);
+        productImageViews.put(product, image);
+    }
+
     private void loadTotalTime() {
         int total = gameManager.getCurrentLevel().getTime();
         int totalMin = total / 60;
@@ -154,7 +203,6 @@ public class FarmGridController {
         }
         totalTimeLabel.setText(min + " : " + sec);
     }
-
     private void TimeLoop() {
         timeloop = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             gameManager.decreaseTime();
@@ -168,6 +216,7 @@ public class FarmGridController {
         timeloop.setCycleCount(Timeline.INDEFINITE);
         timeloop.play();
     }
+
     private void updateTimerLabel() {
         int total = gameManager.getCurrentTime();
         int min = total / 60;
@@ -184,19 +233,44 @@ public class FarmGridController {
     private void updateCoinLabel() {
         coinLabel.setText(String.valueOf(gameManager.getCurrentCoins()));
     }
-
     private void GameLoop() {
         gameloop = new Timeline(new KeyFrame(Duration.millis(400), e -> {
+            List<DomesticAnimal> deadAnimals = new ArrayList<>();
+
             for(DomesticAnimal animal : animalImageViews.keySet()) {
+                if(animal.getCurrentState() == AnimalState.DEAD) {
+                    deadAnimals.add(animal);
+                    continue;
+                }
                 animal.move(farm);
                 animalImageViews.get(animal).setLayoutX(Farm.toPixelX(animal.getCurrentLocation().getCol()));
                 animalImageViews.get(animal).setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getRow()));
-                System.out.println(animal.getHunger());
+
+                checkNewProduct(animal);
+            }
+            for(DomesticAnimal dead : deadAnimals) {
+                removeAnimalImage(dead);
             }
             refreshGrassImage();
         }));
         gameloop.setCycleCount(Timeline.INDEFINITE);
         gameloop.play();
+    }
+    private void checkNewProduct(DomesticAnimal animal) {
+        int row = animal.getCurrentLocation().getRow();
+        int col = animal.getCurrentLocation().getCol();
+
+        Product product = farm.getProductAt(row,col);
+        if(product != null && !productImageViews.containsKey(product)) {
+            loadProduct(product,row,col);
+        }
+    }
+    private void removeAnimalImage(DomesticAnimal animal) {
+        ImageView image = animalImageViews.remove(animal);
+        if(image != null) {
+            pane.getChildren().remove(image);
+        }
+        farm.removeAnimal(animal.getCurrentLocation().getRow(),animal.getCurrentLocation().getCol());
     }
 
     private void setFarmGridClickPane() {
@@ -214,6 +288,7 @@ public class FarmGridController {
             }
         }
     }
+
     private void cellClick(int row, int col) {
         if(farm.isCenter(row,col)) {
             boolean planted = farm.getWaterWell().tryPlantGrass(farm,row,col);
@@ -226,6 +301,8 @@ public class FarmGridController {
                 fade.setToValue(0);
                 fade.play();
             }
+        } else {
+            collectProductAt(row,col);
         }
     }
     private void loadGrassAt(int row, int col) {
@@ -241,6 +318,21 @@ public class FarmGridController {
 
         pane.getChildren().add(image);
         grassImageViews.put(grass, image);
+    }
+    private void collectProductAt(int row, int col) {
+        Product product = farm.getProductAt(row,col);
+        if(product == null) return;
+
+        if(product.collect(gameManager.getCurrentWarehouse())) {
+            farm.removeProduct(row,col);
+            removeProductImage(product);
+        }
+    }
+    private void removeProductImage(Product product) {
+        ImageView view = productImageViews.remove(product);
+        if (view != null) {
+            pane.getChildren().remove(view);
+        }
     }
     private void refreshGrassImage() {
         List<Location> deadCells = new ArrayList<>();
@@ -261,8 +353,8 @@ public class FarmGridController {
             grassImageViews.remove(location);
         }
     }
-
     private final Map<ImageView, String> lastGrassPicture = new HashMap<>();
+
     private void updateGrassImageIfChanged(ImageView view, Grass grass) {
         String currentPicture = grass.getPicture();
         String lastPicture = lastGrassPicture.get(view);
@@ -270,6 +362,62 @@ public class FarmGridController {
         if (!currentPicture.equals(lastPicture)) {
             view.setImage(new Image(getClass().getResource(currentPicture).toExternalForm()));
             lastGrassPicture.put(view, currentPicture);
+        }
+    }
+
+    private void loadWarehouseProducts() {
+        productGridWare.getChildren().clear();
+
+        int row = 0;
+        for(Map.Entry<Product,Integer> entry : warehouseProducts.entrySet()) {
+            Product product = entry.getKey();
+            int count = entry.getValue();
+
+            ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
+            image.setFitWidth(35);
+            image.setFitHeight(35);
+
+            Label info = new Label(product.getName() + "  x" + count + "\n  (" + product.getPrice() + "$)");
+
+            CheckBox checkBox = new CheckBox();
+            checkBox.selectedProperty().addListener(((obs, oldVal, newVal) -> {
+                if(newVal) {
+                    sellsProducts.add(product);
+                }else {
+                    sellsProducts.remove(product);
+                }
+            }));
+
+            productGridWare.add(image,0,row);
+            productGridWare.add(info,1,row);
+            productGridWare.add(checkBox,2,row);
+
+            row++;
+        }
+    }
+    private void loadWarehouseAnimals() {
+        animalGridWare.getChildren().clear();
+
+        Map<String, List<DomesticAnimal>> animalGroups = new HashMap<>();
+        for (DomesticAnimal animal : farm.getAllAnimals()) {
+            if (animal.getCurrentState() == AnimalState.DEAD) continue;
+            animalGroups.computeIfAbsent(animal.getName(), k -> new ArrayList<>()).add(animal);
+        }
+
+        int row = 0;
+        for (Map.Entry<String, List<DomesticAnimal>> entry : animalGroups.entrySet()) {
+            DomesticAnimal sample = entry.getValue().get(0);
+            int count = entry.getValue().size();
+
+            ImageView image = new ImageView(new Image(getClass().getResource(sample.getPicture()).toExternalForm()));
+            image.setFitWidth(35);
+            image.setFitHeight(35);
+
+            Label info = new Label(sample.getName() + "  x" + count);
+
+            animalGridWare.add(image, 0, row);
+            animalGridWare.add(info, 1, row);
+            row++;
         }
     }
 

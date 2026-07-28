@@ -7,6 +7,9 @@ import org.example.game.Model.Location;
 import org.example.game.Model.Products.Product;
 import org.example.game.Model.WaterWell;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Farm {
     private Grass[][] grassGrid = new Grass[5][6];
     private DomesticAnimal[][] animalGrid = new DomesticAnimal[5][6];
@@ -75,6 +78,18 @@ public class Farm {
             }
         }
         return nearest;
+    }
+
+    public List<DomesticAnimal> getAllAnimals() {
+        List<DomesticAnimal> animals = new ArrayList<>();
+        for(int r=0; r<5; r++) {
+            for(int c=0; c<6; c++) {
+                if(animalGrid[r][c] != null) {
+                    animals.add(animalGrid[r][c]);
+                }
+            }
+        }
+        return animals;
     }
 
     public Grass getGrassAt(int row, int col) {

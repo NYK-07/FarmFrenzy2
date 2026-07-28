@@ -4,6 +4,7 @@ module org.example.game {
     requires javafx.media;
     requires jdk.compiler;
     requires java.sql;
+    requires protobuf.java;
 
 
     opens org.example.game to javafx.fxml;
