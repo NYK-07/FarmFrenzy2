@@ -1,5 +1,6 @@
 package org.example.game.View;
 
+import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
@@ -10,14 +11,19 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import org.example.game.Controller.Farm;
 import org.example.game.Controller.GameManager;
 import org.example.game.Database.DatabaseConnection;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.DomesticAnimal;
+import org.example.game.Model.Grass;
+import org.example.game.Model.Location;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class FarmGridController {
@@ -35,6 +41,9 @@ public class FarmGridController {
     private Label coinLabel;
 
     @FXML
+    private ImageView arrow;
+
+    @FXML
     private AnchorPane pane;
 
     @FXML
@@ -47,9 +56,15 @@ public class FarmGridController {
 
     }
 
+    @FXML
+    void waterwell(MouseEvent event) {
+        farm.getWaterWell().fullingWaterWell();
+    }
+
     private GameManager gameManager;
     private Farm farm;
     private Map<DomesticAnimal, ImageView> animalImageViews = new HashMap<>();
+    private Map<Grass, ImageView> grassImageViews = new HashMap<>();
     private Timeline gameloop;
     private Timeline timeloop;
 
@@ -58,8 +73,11 @@ public class FarmGridController {
         gameManager = GameManager.getInstance();
         farm = gameManager.getCurrentFarm();
 
+        arrow.setOpacity(0);
+
         loadAnimals();
         loadTotalTime();
+        setFarmGridClickPane();
         TimeLoop();
         GameLoop();
     }
@@ -72,8 +90,8 @@ public class FarmGridController {
             image.setFitHeight(50);
             image.setFitWidth(50);
 
-            image.setLayoutX(Farm.toPixelX(animal.getCurrentLocation().getRow()));
-            image.setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getCol()));
+            image.setLayoutX(Farm.toPixelX(animal.getCurrentLocation().getCol()));
+            image.setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getRow()));
 
             pane.getChildren().add(image);
 
@@ -127,11 +145,87 @@ public class FarmGridController {
         gameloop = new Timeline(new KeyFrame(Duration.millis(400), e -> {
             for(DomesticAnimal animal : animalImageViews.keySet()) {
                 animal.move(farm);
-                animalImageViews.get(animal).setLayoutX(Farm.toPixelX(animal.getCurrentLocation().getRow()));
-                animalImageViews.get(animal).setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getCol()));
+                animalImageViews.get(animal).setLayoutX(Farm.toPixelX(animal.getCurrentLocation().getCol()));
+                animalImageViews.get(animal).setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getRow()));
+                System.out.println(animal.getHunger());
             }
+            refreshGrassImage();
         }));
         gameloop.setCycleCount(Timeline.INDEFINITE);
         gameloop.play();
+    }
+
+    private void setFarmGridClickPane() {
+        for(int row=0; row<5; row++) {
+            for(int col=0; col<6; col++) {
+                StackPane cell = new StackPane();
+                cell.setPrefSize(100,60);
+                cell.setStyle("-fx-background-color: transparent;");
+
+                int finalRow = row;
+                int finalCol = col;
+                cell.setOnMouseClicked(e -> cellClick(finalRow,finalCol));
+
+                farmGrid.add(cell,col,row);
+            }
+        }
+    }
+    private void cellClick(int row, int col) {
+        if(farm.isCenter(row,col)) {
+            boolean planted = farm.getWaterWell().tryPlantGrass(farm,row,col);
+            if(planted) {
+                loadGrassAt(row,col);
+            }
+            if(farm.getWaterWell().isEmpty()) {
+                FadeTransition fade = new FadeTransition(Duration.seconds(3),arrow);
+                fade.setFromValue(1);
+                fade.setToValue(0);
+                fade.play();
+            }
+        }
+    }
+    private void loadGrassAt(int row, int col) {
+        Grass grass = farm.getGrassAt(row,col);
+        if(grass == null) return;
+
+        ImageView image = new ImageView(new Image(getClass().getResource(grass.getPicture()).toExternalForm()));
+        image.setPreserveRatio(false);
+        image.setFitHeight(60);
+        image.setFitWidth(100);
+        image.setLayoutX(Farm.toPixelX(col) - 40);
+        image.setLayoutY(Farm.toPixelY(row));
+
+        pane.getChildren().add(image);
+        grassImageViews.put(grass, image);
+    }
+    private void refreshGrassImage() {
+        List<Location> deadCells = new ArrayList<>();
+
+        for (Map.Entry<Grass, ImageView> entry : grassImageViews.entrySet()) {
+            Location location = entry.getKey().getLocation();
+            ImageView imageView = entry.getValue();
+
+            Grass grass = farm.getGrassAt(location.getRow(), location.getCol());
+            if(grass == null) {
+                pane.getChildren().remove(imageView);
+                deadCells.add(location);
+            } else {
+                updateGrassImageIfChanged(imageView, grass);
+            }
+        }
+        for (Location location : deadCells) {
+            grassImageViews.remove(location);
+        }
+    }
+
+    private final Map<ImageView, String> lastGrassPicture = new HashMap<>();
+    private void updateGrassImageIfChanged(ImageView view, Grass grass) {
+        String currentPicture = grass.getPicture();
+        String lastPicture = lastGrassPicture.get(view);
+
+        if (!currentPicture.equals(lastPicture)) {
+            view.setImage(new Image(getClass().getResource(currentPicture).toExternalForm()));
+            lastGrassPicture.put(view, currentPicture);
+        }
     }
 }

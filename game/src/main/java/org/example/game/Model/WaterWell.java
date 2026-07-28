@@ -30,4 +30,11 @@ public class WaterWell {
     public boolean isFull() {
         return this.currentVolume >= TotalVolume;
     }
+    public boolean isEmpty() {
+        return this.currentVolume == 0;
+    }
+
+    public int getCurrentVolume() {
+        return currentVolume;
+    }
 }
