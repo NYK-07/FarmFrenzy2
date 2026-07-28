@@ -49,8 +49,12 @@ public class HomeController {
     }
 
     @FXML
-    void goSetting(MouseEvent event) {
+    void goSetting(MouseEvent event) throws IOException {
         manager.play_click_sound();
+
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Setting.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
     }
 
     @FXML

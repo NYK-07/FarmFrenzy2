@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="780.0" prefWidth="1030.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.View.SettingController">
+   <children>
+      <ImageView fitHeight="780.0" fitWidth="1030.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/setting.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="403.0" fitWidth="490.0" layoutX="273.0" layoutY="185.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/options_menu.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="313.0" layoutY="305.0" text="Sounds" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="323.0" layoutY="370.0" text="Music" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="22.0" />
+         </font>
+      </Label>
+      <Slider fx:id="soundsSlider" layoutX="446.0" layoutY="314.0" prefHeight="15.0" prefWidth="231.0" value="100.0" />
+      <Slider fx:id="musicSlider" layoutX="444.0" layoutY="379.0" prefHeight="15.0" prefWidth="231.0" value="50.0" />
+      <Label layoutX="402.0" layoutY="431.0" text="Fullscreen Mode" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="26.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="59.0" fitWidth="173.0" layoutX="423.0" layoutY="497.0" onMouseClicked="#ok" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/okBTN.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="494.0" layoutY="511.0" text="OK" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="23.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

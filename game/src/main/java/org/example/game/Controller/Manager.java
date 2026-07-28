@@ -2,6 +2,8 @@ package org.example.game.Controller;
 
 import javafx.application.Platform;
 import javafx.scene.media.AudioClip;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 
 public class Manager {
     public static Manager instance;
@@ -21,5 +23,21 @@ public class Manager {
 
     public void play_click_sound() {
         clickSound.play();
+    }
+
+    private MediaPlayer musicPlayer;
+    public void playBackgroundMusic() {
+        if(musicPlayer != null) return;
+
+        Media media = new Media(getClass().getResource("/Sounds/3-01. Main Menu (Farm Frenzy 2).mp3").toExternalForm());
+        musicPlayer = new MediaPlayer(media);
+        musicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        musicPlayer.setVolume(0.5);
+        musicPlayer.play();
+    }
+    public void setMusicVolume(double volume) {
+        if(musicPlayer != null) {
+            musicPlayer.setVolume(volume);
+        }
     }
 }

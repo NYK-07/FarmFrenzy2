@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
+import org.example.game.Controller.Manager;
 import org.example.game.Main;
 
 import java.io.File;
@@ -30,6 +31,7 @@ public class LoadingController {
         player.play();
 
         player.setOnEndOfMedia(() -> {
+            Manager.getInstance().playBackgroundMusic();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Home.fxml"));
             Scene scene = null;
             try {
