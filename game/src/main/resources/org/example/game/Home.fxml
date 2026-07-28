@@ -15,9 +15,9 @@
             <Image url="@../../../Images/HomePage.png" />
          </image>
       </ImageView>
-      <Button fx:id="exitBTN" layoutX="762.0" layoutY="704.0" mnemonicParsing="false" onMouseClicked="#exitApp" prefHeight="47.0" prefWidth="203.0" style="-fx-background-color: tr;" />
-      <Button fx:id="setNameBTN" layoutX="306.0" layoutY="460.0" mnemonicParsing="false" onMouseClicked="#setName" prefHeight="26.0" prefWidth="412.0" style="-fx-background-color: tr;" />
-      <Button layoutX="57.0" layoutY="706.0" mnemonicParsing="false" onMouseClicked="#goSetting" prefHeight="45.0" prefWidth="206.0" style="-fx-background-color: Tr;" />
+      <Button fx:id="exitBTN" layoutX="762.0" layoutY="704.0" mnemonicParsing="false" onMouseClicked="#exitApp" prefHeight="47.0" prefWidth="203.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="setNameBTN" layoutX="306.0" layoutY="460.0" mnemonicParsing="false" onMouseClicked="#setName" prefHeight="26.0" prefWidth="412.0" style="-fx-background-color: transparent;" />
+      <Button layoutX="57.0" layoutY="706.0" mnemonicParsing="false" onMouseClicked="#goSetting" prefHeight="45.0" prefWidth="206.0" style="-fx-background-color: transparent;" />
       <Label fx:id="usernameLabel" alignment="CENTER" layoutX="367.0" layoutY="407.0" prefHeight="46.0" prefWidth="296.0" text="Username" textFill="#e4bb06">
          <font>
             <Font name="System Bold" size="26.0" />
@@ -33,12 +33,12 @@
             <Font name="System Bold" size="32.0" />
          </font>
       </Label>
-      <TextField fx:id="firstNameLabel" alignment="CENTER" layoutX="348.0" layoutY="493.0" prefHeight="46.0" prefWidth="334.0" style="-fx-background-color: tr;" visible="false" />
+      <TextField fx:id="firstNameLabel" alignment="CENTER" layoutX="348.0" layoutY="493.0" prefHeight="46.0" prefWidth="334.0" style="-fx-background-color: transparent;" visible="false" />
       <ImageView fx:id="okBTN" fitHeight="150.0" fitWidth="200.0" layoutX="412.0" layoutY="562.0" onMouseClicked="#setFirstName" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="@../../../Images/okBTN.png" />
          </image>
       </ImageView>
-      <Button layoutX="412.0" layoutY="514.0" mnemonicParsing="false" onMouseClicked="#goToLevels" prefHeight="46.0" prefWidth="200.0" style="-fx-background-color: tr;" />
+      <Button layoutX="412.0" layoutY="514.0" mnemonicParsing="false" onMouseClicked="#goToLevels" prefHeight="46.0" prefWidth="200.0" style="-fx-background-color: transparent;" />
    </children>
 </AnchorPane>

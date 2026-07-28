@@ -4,6 +4,7 @@ import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -16,11 +17,13 @@ import javafx.util.Duration;
 import org.example.game.Controller.Farm;
 import org.example.game.Controller.GameManager;
 import org.example.game.Database.DatabaseConnection;
+import org.example.game.Main;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.DomesticAnimal;
 import org.example.game.Model.Grass;
 import org.example.game.Model.Location;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -47,7 +50,47 @@ public class FarmGridController {
     private AnchorPane pane;
 
     @FXML
+    private AnchorPane menuPane;
+
+    @FXML
     void menuBTN(MouseEvent event) {
+        menuPane.setVisible(true);
+
+        if(gameloop != null) gameloop.pause();
+        if(timeloop != null) timeloop.pause();
+    }
+    @FXML
+    void menuContinue(MouseEvent event) {
+        menuPane.setVisible(false);
+
+        if (gameloop != null) gameloop.play();
+        if (timeloop != null) timeloop.play();
+    }
+
+    @FXML
+    void menuMainmenu(MouseEvent event) throws IOException {
+        if (gameloop != null) gameloop.stop();
+        if (timeloop != null) timeloop.stop();
+        loadScene("Home.fxml");
+    }
+
+    @FXML
+    void menuMap(MouseEvent event) throws IOException {
+        if (gameloop != null) gameloop.stop();
+        if (timeloop != null) timeloop.stop();
+        loadScene("LevelsMap.fxml");
+    }
+
+    @FXML
+    void menuRestart(MouseEvent event) throws IOException {
+        if (gameloop != null) gameloop.stop();
+        if (timeloop != null) timeloop.stop();
+        gameManager.startLevel(GameManager.currentLevelCounter);
+        loadScene("FarmGrid.fxml");
+    }
+
+    @FXML
+    void menuSetting(MouseEvent event) {
 
     }
 
@@ -74,6 +117,7 @@ public class FarmGridController {
         farm = gameManager.getCurrentFarm();
 
         arrow.setOpacity(0);
+        menuPane.setVisible(false);
 
         loadAnimals();
         loadTotalTime();
@@ -227,5 +271,11 @@ public class FarmGridController {
             view.setImage(new Image(getClass().getResource(currentPicture).toExternalForm()));
             lastGrassPicture.put(view, currentPicture);
         }
+    }
+
+    private void loadScene(String fxml) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource(fxml));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
     }
 }

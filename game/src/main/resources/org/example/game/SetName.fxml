@@ -21,7 +21,7 @@
             <Font name="System Bold" size="28.0" />
          </font>
       </Label>
-      <Button layoutX="565.0" layoutY="543.0" mnemonicParsing="false" onMouseClicked="#cancel" prefHeight="48.0" prefWidth="144.0" style="-fx-background-color: tr;" />
+      <Button layoutX="565.0" layoutY="543.0" mnemonicParsing="false" onMouseClicked="#cancel" prefHeight="48.0" prefWidth="144.0" style="-fx-background-color: transparent;" />
       <ImageView fx:id="newName" fitHeight="53.0" fitWidth="168.0" layoutX="445.0" layoutY="612.0" onMouseClicked="#newName" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/NewBTN.jpg" />
