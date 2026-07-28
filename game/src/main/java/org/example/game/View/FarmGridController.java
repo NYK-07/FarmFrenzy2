@@ -154,6 +154,7 @@ public class FarmGridController {
 
         arrow.setOpacity(0);
         menuPane.setVisible(false);
+        warehousePane.setVisible(false);
         coinLabel.setText(String.valueOf(gameManager.getCurrentLevel().getStartCoins()));
 
         loadAnimals();
@@ -208,15 +209,20 @@ public class FarmGridController {
             gameManager.decreaseTime();
             updateTimerLabel();
 
-            if(gameManager.getCurrentTime() <= 0) {
-                //باخت بازیکن؟
+            if(gameManager.win()) {
+                endLevel(true);
+            }else if(gameManager.getCurrentTime() <= 0) {
+                endLevel(false);
             }
-            //اینجا هم میشه تابع بررسی برد رو گذاشت (؟)
         }));
         timeloop.setCycleCount(Timeline.INDEFINITE);
         timeloop.play();
     }
-
+    private void endLevel(boolean won) {
+        gameloop.stop();
+        timeloop.stop();
+        //باید صفحه برنده شدن بازی رو بزارم اینحا احتمالا
+    }
     private void updateTimerLabel() {
         int total = gameManager.getCurrentTime();
         int min = total / 60;
@@ -413,7 +419,8 @@ public class FarmGridController {
             image.setFitWidth(35);
             image.setFitHeight(35);
 
-            Label info = new Label(sample.getName() + "  x" + count);
+            Label info = new Label("  " + sample.getName() + "  x" + count);
+            info.setStyle("-fx-text-fill: white; -fx-font-size: 16");
 
             animalGridWare.add(image, 0, row);
             animalGridWare.add(info, 1, row);

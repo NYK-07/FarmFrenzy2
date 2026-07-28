@@ -2,7 +2,12 @@ package org.example.game.Controller;
 
 import org.example.game.Database.DatabaseConnection;
 import org.example.game.Model.Animals.Animal;
+import org.example.game.Model.Animals.AnimalState;
+import org.example.game.Model.Animals.Chicken;
 import org.example.game.Model.Animals.DomesticAnimal;
+import org.example.game.Model.Products.Egg;
+import org.example.game.Model.Products.EggPowder;
+import org.example.game.Model.Products.Product;
 import org.example.game.Model.Warehouse;
 
 public class GameManager {
@@ -60,8 +65,44 @@ public class GameManager {
         }
     }
     public boolean win() {
-        //منطق بردن بازی رو باید بنویسم
-        return false;
+        if(currentLevel == null) return false;
+
+        for(Mission mission : currentLevel.getMissions()) {
+            if(!isMissionCompleted(mission)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    private boolean isMissionCompleted(Mission mission) {
+        switch(mission.getProduct()) {
+            case CHICKEN:
+                return countAliveAnimals(Chicken.class) >= mission.getProductCount();
+            case EGG:
+                return countWarehouseProducts(Egg.class) >= mission.getProductCount();
+            case EGG_POWDER:
+                return countWarehouseProducts(EggPowder.class) >= mission.getProductCount();
+            default:
+                return false;
+        }
+    }
+    private int countAliveAnimals(Class<? extends DomesticAnimal> type) {
+        int count = 0;
+        for (DomesticAnimal animal : currentFarm.getAllAnimals()) {
+            if (animal.getCurrentState() != AnimalState.DEAD && type.isInstance(animal)) {
+                count++;
+            }
+        }
+        return count;
+    }
+    private int countWarehouseProducts(Class<? extends Product> type) {
+        int count = 0;
+        for (Product product : currentWarehouse.getItems()) {
+            if (type.isInstance(product)) {
+                count++;
+            }
+        }
+        return count;
     }
 
 
