@@ -24,6 +24,9 @@ import org.example.game.Model.Animals.Chicken;
 import org.example.game.Model.Animals.DomesticAnimal;
 import org.example.game.Model.Grass;
 import org.example.game.Model.Location;
+import org.example.game.Model.Machines.EggPowderMachine;
+import org.example.game.Model.Machines.Machine;
+import org.example.game.Model.Products.Egg;
 import org.example.game.Model.Products.Product;
 
 import java.io.IOException;
@@ -44,7 +47,13 @@ public class FarmGridController {
     @FXML
     private Label coinLabel;
     @FXML
+    private Label machinePrice;
+    @FXML
     private ImageView arrow;
+    @FXML
+    private ImageView EggPowderMachine;
+    @FXML
+    private ImageView EggPowderMachineBanner;
     @FXML
     private AnchorPane pane;
     @FXML
@@ -72,6 +81,7 @@ public class FarmGridController {
     void menuMainmenu(MouseEvent event) throws IOException {
         if (gameloop != null) gameloop.stop();
         if (timeloop != null) timeloop.stop();
+        if (machine != null) machine.shutdown();
         loadScene("Home.fxml");
     }
 
@@ -79,6 +89,7 @@ public class FarmGridController {
     void menuMap(MouseEvent event) throws IOException {
         if (gameloop != null) gameloop.stop();
         if (timeloop != null) timeloop.stop();
+        if (machine != null) machine.shutdown();
         loadScene("LevelsMap.fxml");
     }
 
@@ -86,6 +97,7 @@ public class FarmGridController {
     void menuRestart(MouseEvent event) throws IOException {
         if (gameloop != null) gameloop.stop();
         if (timeloop != null) timeloop.stop();
+        if (machine != null) machine.shutdown();
         gameManager.startLevel(GameManager.currentLevelCounter);
         loadScene("FarmGrid.fxml");
     }
@@ -169,6 +181,28 @@ public class FarmGridController {
         loadNewAnimal(chicken);
     }
 
+    @FXML
+    void makeEppPowder(MouseEvent event) {
+
+    }
+
+    @FXML
+    void buyEggPowderMachine(MouseEvent event) {
+        if(machine != null) return;
+
+        if(gameManager.getCurrentCoins() >= 1) {
+            machine = new EggPowderMachine(farm);
+            machine.setLocation(new Location(4, 4));
+            EggPowderMachine.setVisible(true);
+            EggPowderMachineBanner.setVisible(false);
+            machinePrice.setVisible(false);
+
+            gameManager.decreaseCoins(1);
+            updateCoinLabel();
+            EggPowderMachine.setOnMouseClicked(e -> feedMachine(machine));
+        }
+    }
+
 
     private GameManager gameManager;
 
@@ -179,6 +213,7 @@ public class FarmGridController {
     private Map<Product, Integer> warehouseProducts = new HashMap<>();
     private Timeline gameloop;
     private Timeline timeloop;
+    private EggPowderMachine machine;
 
     @FXML
     public void initialize() {
@@ -303,6 +338,10 @@ public class FarmGridController {
                 removeAnimalImage(dead);
             }
             refreshGrassImage();
+            Product machineOutput = farm.getProductAt(4, 5);
+            if (machineOutput != null && !productImageViews.containsKey(machineOutput)) {
+                loadMachineOutput(machineOutput);
+            }
         }));
         gameloop.setCycleCount(Timeline.INDEFINITE);
         gameloop.play();
@@ -493,6 +532,36 @@ public class FarmGridController {
             animalGridWare.add(info, 1, row);
             row++;
         }
+    }
+
+    private void feedMachine(Machine machine) {
+        if(!(machine instanceof EggPowderMachine eggPowderMachine)) return;
+
+        Product egg = null;
+        for(Product p : gameManager.getCurrentWarehouse().getItems()) {
+            if(p instanceof Egg) {
+                egg = p;
+                break;
+            }
+        }
+        if(egg == null) return;
+
+        if(gameManager.getCurrentWarehouse().remove(egg)) {
+            eggPowderMachine.addInput((Egg) egg);
+        }
+    }
+    private void loadMachineOutput(Product product) {
+        ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
+        image.setFitWidth(40);
+        image.setFitHeight(40);
+
+        image.setLayoutX(305 + 10);
+        image.setLayoutY(320 + 60);
+
+        image.setOnMouseClicked(e -> collectProductAt(4, 5));
+
+        pane.getChildren().add(image);
+        productImageViews.put(product, image);
     }
 
     private void loadScene(String fxml) throws IOException {
