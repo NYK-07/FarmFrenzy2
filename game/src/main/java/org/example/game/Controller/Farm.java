@@ -82,6 +82,17 @@ public class Farm {
         return nearest;
     }
 
+    public Location findEmptyBorderCell() {
+        for (int r = 0; r < 5; r++) {
+            for (int c = 0; c < 6; c++) {
+                if (!isCenter(r, c) && animalGrid[r][c] == null) {
+                    return new Location(r, c);
+                }
+            }
+        }
+        return null;
+    }
+
     public List<DomesticAnimal> getAllAnimals() {
         List<DomesticAnimal> animals = new ArrayList<>();
         for(int r=0; r<5; r++) {

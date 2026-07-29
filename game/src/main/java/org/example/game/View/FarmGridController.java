@@ -20,6 +20,7 @@ import org.example.game.Controller.GameManager;
 import org.example.game.Main;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.AnimalState;
+import org.example.game.Model.Animals.Chicken;
 import org.example.game.Model.Animals.DomesticAnimal;
 import org.example.game.Model.Grass;
 import org.example.game.Model.Location;
@@ -128,7 +129,7 @@ public class FarmGridController {
         }
 
         gameManager.addCoins(totalSell);
-        coinLabel.setText(String.valueOf(gameManager.getCurrentLevel().getStartCoins()));
+        updateCoinLabel();
         sellAllProducts.clear();
         closeWarehouse();
     }
@@ -146,8 +147,28 @@ public class FarmGridController {
 
     @FXML
     void waterwell(MouseEvent event) {
-        farm.getWaterWell().fullingWaterWell();
+        if(farm.getWaterWell().fullingWaterWell()) {
+            gameManager.decreaseCoins(19);
+            updateCoinLabel();
+        }
     }
+
+    @FXML
+    void addChicken(MouseEvent event) {
+        if (gameManager.getCurrentCoins() < 100) return;
+
+        Location freeCell = farm.findEmptyBorderCell();
+        if (freeCell == null) return;
+
+        Chicken chicken = new Chicken(freeCell);
+        farm.placeAnimal(freeCell.getRow(), freeCell.getCol(), chicken);
+
+        gameManager.decreaseCoins(100);
+        updateCoinLabel();
+
+        loadNewAnimal(chicken);
+    }
+
 
     private GameManager gameManager;
 
@@ -190,6 +211,16 @@ public class FarmGridController {
             pane.getChildren().add(image);
             animalImageViews.put(da, image);
         }
+    }
+    private void loadNewAnimal(DomesticAnimal animal) {
+        ImageView image = new ImageView(new Image(getClass().getResource(animal.getPicture()).toExternalForm()));
+        image.setFitHeight(50);
+        image.setFitWidth(50);
+        image.setLayoutX(Farm.toPixelX(animal.getCurrentLocation().getCol()));
+        image.setLayoutY(Farm.toPixelY(animal.getCurrentLocation().getRow()));
+
+        pane.getChildren().add(image);
+        animalImageViews.put(animal, image);
     }
 
     private void loadProduct(Product product, int row, int col) {
@@ -308,7 +339,6 @@ public class FarmGridController {
             }
         }
     }
-
     private void cellClick(int row, int col) {
         if(farm.isCenter(row,col)) {
             boolean planted = farm.getWaterWell().tryPlantGrass(farm,row,col);
@@ -326,6 +356,7 @@ public class FarmGridController {
 //            collectProductAt(row,col);
 //        }
     }
+
     private void loadGrassAt(int row, int col) {
         Grass grass = farm.getGrassAt(row,col);
         if(grass == null) return;
@@ -386,37 +417,7 @@ public class FarmGridController {
         }
     }
 
-//    private void loadWarehouseProducts() {
-//        productGridWare.getChildren().clear();
-//
-//        int row = 0;
-//        for(Map.Entry<Product,Integer> entry : warehouseProducts.entrySet()) {
-//            Product product = entry.getKey();
-//            int count = entry.getValue();
-//
-//            ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
-//            image.setFitWidth(35);
-//            image.setFitHeight(35);
-//
-//            Label info = new Label(product.getName() + "  x" + count + "\n  (" + product.getPrice() + "$)");
-//
-//            CheckBox checkBox = new CheckBox();
-//            checkBox.selectedProperty().addListener(((obs, oldVal, newVal) -> {
-//                if(newVal) {
-//                    sellsProducts.add(product);
-//                }else {
-//                    sellsProducts.remove(product);
-//                }
-//            }));
-//
-//            productGridWare.add(image,0,row);
-//            productGridWare.add(info,1,row);
-//            productGridWare.add(checkBox,2,row);
-//
-//            row++;
-//        }
-//    }
-private void loadWarehouseProducts() {
+    private void loadWarehouseProducts() {
     productGridWare.getChildren().clear();
 
     Map<String, List<Product>> productGroups = new HashMap<>();
