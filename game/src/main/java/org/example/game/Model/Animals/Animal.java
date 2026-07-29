@@ -18,7 +18,7 @@ abstract public class Animal {
         this.movementSpeed = movementSpeed;
         this.picture = picture;
         this.currentState = AnimalState.IDLE;
-        this.currentLocation = currentLocation;
+        this.currentLocation = new Location(currentLocation.getRow(), currentLocation.getCol());
     }
 
     public void changeState(AnimalState state) {

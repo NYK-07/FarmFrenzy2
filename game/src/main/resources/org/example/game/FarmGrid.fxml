@@ -117,9 +117,10 @@
             <Button layoutX="348.0" layoutY="700.0" mnemonicParsing="false" onMouseClicked="#cancelWarehouse" prefHeight="46.0" prefWidth="152.0" style="-fx-background-color: transparent;" />
             <GridPane fx:id="productGridWare" layoutX="32.0" layoutY="135.0" prefHeight="245.0" prefWidth="300.0">
               <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="103.0" minWidth="10.0" prefWidth="103.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="122.19997558593751" minWidth="10.0" prefWidth="122.19997558593751" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="101.79998779296875" minWidth="10.0" prefWidth="41.4000244140625" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="88.20001220703125" minWidth="10.0" prefWidth="37.20002441406251" />
               </columnConstraints>
               <rowConstraints>
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />

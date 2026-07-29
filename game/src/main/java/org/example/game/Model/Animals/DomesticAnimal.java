@@ -10,12 +10,13 @@ public abstract class DomesticAnimal extends  Animal{
     private int hunger;
     private Location firstLocation;
     private Location targetLocation;
-    private static final int productionPerFeedTime = 2;
+    private static final long productionTime = 10000;
+    private long lastProduceTime = System.currentTimeMillis();
     private int feedCounter = 0;
 
     public DomesticAnimal(String name, double movementSpeed, String picture, Location firstLocation) {
         super(name, movementSpeed, picture, firstLocation);
-        this.firstLocation = firstLocation;
+        this.firstLocation = new Location(firstLocation.getRow(), firstLocation.getCol());
         this.targetLocation = null;
         this.hunger = 0;
     }
@@ -37,7 +38,8 @@ public abstract class DomesticAnimal extends  Animal{
 
         if (row != 0) {
             current.setRow(current.getRow() + row);
-        } else if (col != 0) {
+        }
+        if (col != 0) {
             current.setCol(current.getCol() + col);
         }
 
@@ -46,31 +48,49 @@ public abstract class DomesticAnimal extends  Animal{
         }
     }
     private void updateHunger(Farm farm) {
-        hunger += 3;
+        this.hunger += 3;
 
-        if(hunger >= 100) {
+        if(this.hunger >= 100) {
+            if(targetLocation != null) {
+                farm.releaseGrass(targetLocation);
+            }
             changeState(AnimalState.DEAD);
             return;
         }
-        if(hunger >= 60 && getCurrentState()==AnimalState.IDLE) {
-            if(getCurrentState() == AnimalState.IDLE) {
-                changeState(AnimalState.HUNGRY);
+        if(this.hunger >= 60 && targetLocation==null && getCurrentState()==AnimalState.IDLE) {
+
+            changeState(AnimalState.HUNGRY);
+
+            Location grassLocation = farm.findNearestGrass(getCurrentLocation().getRow(),getCurrentLocation().getCol());
+            if(grassLocation != null) {
+                farm.reserveGrass(grassLocation);
+                targetLocation = grassLocation;
             }
-            if(getCurrentState() == AnimalState.HUNGRY && targetLocation == null) {
-                targetLocation = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
-            }
+//            if(getCurrentState() == AnimalState.HUNGRY && targetLocation == null) {
+//                targetLocation = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
+//            }
         }
     }
     private void afterArrive(Farm farm) {
         if(!getCurrentLocation().equals(firstLocation)) {
             Grass grass = farm.getGrassAt(targetLocation.getRow(), targetLocation.getCol());
+            farm.releaseGrass(targetLocation);
+
             if(grass != null) {
                 feed(grass);
                 if(grass.isDead()) {
                     farm.removeGrass(targetLocation.getRow(),targetLocation.getCol());
                 }
+                targetLocation = firstLocation;
+            }else {
+                Location newTarget = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
+                if (newTarget != null) {
+                    farm.reserveGrass(newTarget);
+                    targetLocation = newTarget;
+                } else {
+                    targetLocation = firstLocation;
+                }
             }
-            targetLocation = firstLocation;
         } else {
             changeState(AnimalState.IDLE);
             targetLocation = null;
@@ -84,15 +104,17 @@ public abstract class DomesticAnimal extends  Animal{
     }
 
     private void updateProduction(Farm farm) {
+        if(this.hunger >= 70) return;
+
         int row = getCurrentLocation().getRow();
         int col = getCurrentLocation().getCol();
 
         if(farm.getProductAt(row,col) != null) return;
 
-        feedCounter++;
-        if(feedCounter >= productionPerFeedTime) {
+        long currentTime = System.currentTimeMillis();
+        if(currentTime - lastProduceTime >= productionTime) {
             produceProduct(farm);
-            feedCounter = 0;
+            lastProduceTime = currentTime;
         }
     }
 

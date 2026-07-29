@@ -8,7 +8,9 @@ import org.example.game.Model.Products.Product;
 import org.example.game.Model.WaterWell;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Farm {
     private Grass[][] grassGrid = new Grass[5][6];
@@ -66,7 +68,7 @@ public class Farm {
             for(int c=2; c<=3; c++) {
                 Grass g = grassGrid[r][c];
 
-                if(g!=null && !g.isDead()) {
+                if(g!=null && !g.isDead() && !reservedGrass.contains(new Location(r,c))) {
 
                     double distance = Math.sqrt(Math.abs(animalRow - r) + Math.abs(animalCol - c));
 
@@ -100,6 +102,17 @@ public class Farm {
     }
     public Product getProductAt(int row, int col) {
         return productGrid[row][col];
+    }
+
+    private final Set<Location> reservedGrass = new HashSet<>();
+
+    public boolean reserveGrass(Location location) {
+        return reservedGrass.add(location);
+    }
+    public void releaseGrass(Location location) {
+        if (location != null) {
+            reservedGrass.remove(location);
+        }
     }
 
     public static double toPixelX(int col) {

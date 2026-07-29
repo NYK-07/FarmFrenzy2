@@ -1,6 +1,5 @@
 package org.example.game.View;
 
-import com.google.protobuf.TypeOrBuilder;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -27,10 +26,7 @@ import org.example.game.Model.Location;
 import org.example.game.Model.Products.Product;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class FarmGridController {
 
@@ -109,15 +105,31 @@ public class FarmGridController {
         loadWarehouseProducts();
     }
 
-    private List<Product> sellsProducts = new ArrayList<>();
+    private List<Product> sellSingleProducts = new ArrayList<>();
+    private Set<Class<? extends Product>> sellAllProducts = new HashSet<>();
     @FXML
     void saveWarehouse(MouseEvent event) {
         int totalSell = 0;
-        for(Product pr : sellsProducts) {
-            totalSell += gameManager.getCurrentWarehouse().sell(pr);
+
+        for (Product product : sellSingleProducts) {
+            totalSell += gameManager.getCurrentWarehouse().sell(product);
         }
+        sellAllProducts.removeAll(sellSingleProducts);
+
+        List<Product> productsToSell = new ArrayList<>();
+
+        for(Product pr : gameManager.getCurrentWarehouse().getItems()) {
+            if(sellAllProducts.contains(pr.getClass())) {
+                productsToSell.add(pr);
+            }
+        }
+        for(Product product : productsToSell) {
+            totalSell += gameManager.getCurrentWarehouse().sell(product);
+        }
+
         gameManager.addCoins(totalSell);
         coinLabel.setText(String.valueOf(gameManager.getCurrentLevel().getStartCoins()));
+        sellAllProducts.clear();
         closeWarehouse();
     }
 
@@ -126,7 +138,7 @@ public class FarmGridController {
         closeWarehouse();
     }
     private void closeWarehouse() {
-        sellsProducts.clear();
+        sellAllProducts.clear();
         warehousePane.setVisible(false);
         if (gameloop != null) gameloop.play();
         if (timeloop != null) timeloop.play();
@@ -187,6 +199,8 @@ public class FarmGridController {
         image.setLayoutX(Farm.toPixelX(col));
         image.setLayoutY(Farm.toPixelY(row));
 
+        image.setOnMouseClicked(e -> collectProductAt(row,col));
+
         pane.getChildren().add(image);
         productImageViews.put(product, image);
     }
@@ -209,11 +223,11 @@ public class FarmGridController {
             gameManager.decreaseTime();
             updateTimerLabel();
 
-            if(gameManager.win()) {
-                endLevel(true);
-            }else if(gameManager.getCurrentTime() <= 0) {
-                endLevel(false);
-            }
+//            if(gameManager.win()) {
+//                endLevel(true);
+//            }else if(gameManager.getCurrentTime() <= 0) {
+//                endLevel(false);
+//            }
         }));
         timeloop.setCycleCount(Timeline.INDEFINITE);
         timeloop.play();
@@ -307,9 +321,10 @@ public class FarmGridController {
                 fade.setToValue(0);
                 fade.play();
             }
-        } else {
-            collectProductAt(row,col);
         }
+//        else {
+//            collectProductAt(row,col);
+//        }
     }
     private void loadGrassAt(int row, int col) {
         Grass grass = farm.getGrassAt(row,col);
@@ -371,36 +386,87 @@ public class FarmGridController {
         }
     }
 
-    private void loadWarehouseProducts() {
-        productGridWare.getChildren().clear();
+//    private void loadWarehouseProducts() {
+//        productGridWare.getChildren().clear();
+//
+//        int row = 0;
+//        for(Map.Entry<Product,Integer> entry : warehouseProducts.entrySet()) {
+//            Product product = entry.getKey();
+//            int count = entry.getValue();
+//
+//            ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
+//            image.setFitWidth(35);
+//            image.setFitHeight(35);
+//
+//            Label info = new Label(product.getName() + "  x" + count + "\n  (" + product.getPrice() + "$)");
+//
+//            CheckBox checkBox = new CheckBox();
+//            checkBox.selectedProperty().addListener(((obs, oldVal, newVal) -> {
+//                if(newVal) {
+//                    sellsProducts.add(product);
+//                }else {
+//                    sellsProducts.remove(product);
+//                }
+//            }));
+//
+//            productGridWare.add(image,0,row);
+//            productGridWare.add(info,1,row);
+//            productGridWare.add(checkBox,2,row);
+//
+//            row++;
+//        }
+//    }
+private void loadWarehouseProducts() {
+    productGridWare.getChildren().clear();
 
-        int row = 0;
-        for(Map.Entry<Product,Integer> entry : warehouseProducts.entrySet()) {
-            Product product = entry.getKey();
-            int count = entry.getValue();
+    Map<String, List<Product>> productGroups = new HashMap<>();
 
-            ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
-            image.setFitWidth(35);
-            image.setFitHeight(35);
-
-            Label info = new Label(product.getName() + "  x" + count + "\n  (" + product.getPrice() + "$)");
-
-            CheckBox checkBox = new CheckBox();
-            checkBox.selectedProperty().addListener(((obs, oldVal, newVal) -> {
-                if(newVal) {
-                    sellsProducts.add(product);
-                }else {
-                    sellsProducts.remove(product);
-                }
-            }));
-
-            productGridWare.add(image,0,row);
-            productGridWare.add(info,1,row);
-            productGridWare.add(checkBox,2,row);
-
-            row++;
-        }
+    for (Product product : gameManager.getCurrentWarehouse().getItems()) {
+        productGroups.computeIfAbsent(product.getName(), k -> new ArrayList<>()).add(product);
     }
+
+    int row = 0;
+
+    for (Map.Entry<String, List<Product>> entry : productGroups.entrySet()) {
+
+        Product product = entry.getValue().get(0);
+        int count = entry.getValue().size();
+
+        ImageView image = new ImageView(
+                new Image(getClass().getResource(product.getPicture()).toExternalForm())
+        );
+        image.setFitWidth(35);
+        image.setFitHeight(35);
+
+        Label info = new Label(product.getName() + "  x" + count + "  (" + product.getPrice() + "$)");
+        info.setStyle("-fx-text-fill: white; -fx-font-size: 16");
+
+        CheckBox singleCheckBox = new CheckBox("One");
+        singleCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal) {
+                sellAllProducts.add(product.getClass());
+            } else {
+                sellAllProducts.remove(product.getClass());
+            }
+        });
+
+        CheckBox allCheckBox = new CheckBox("All");
+        allCheckBox.selectedProperty().addListener(((obs, oldVal, newVal) -> {
+            if(newVal) {
+                sellAllProducts.add(product.getClass());
+            }else {
+                sellAllProducts.remove(product.getClass());
+            }
+        }));
+
+        productGridWare.add(image, 0, row);
+        productGridWare.add(info, 1, row);
+        productGridWare.add(singleCheckBox, 2, row);
+        productGridWare.add(allCheckBox, 3, row);
+
+        row++;
+    }
+}
     private void loadWarehouseAnimals() {
         animalGridWare.getChildren().clear();
 
