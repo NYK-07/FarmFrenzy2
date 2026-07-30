@@ -46,7 +46,43 @@ public class LevelsMapController {
     void level1(MouseEvent event) throws IOException {
         GameManager.currentLevelCounter = 1;
         GameManager.getInstance().startLevel(1);
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("FarmGrid.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
+    }
+    @FXML
+    void level2(MouseEvent event) throws IOException {
+        GameManager.currentLevelCounter = 2;
+        GameManager.getInstance().startLevel(2);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
+    }@FXML
+    void level3(MouseEvent event) throws IOException {
+        GameManager.currentLevelCounter = 3;
+        GameManager.getInstance().startLevel(3);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
+    }@FXML
+    void level4(MouseEvent event) throws IOException {
+        GameManager.currentLevelCounter = 4;
+        GameManager.getInstance().startLevel(4);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
+    }@FXML
+    void level5(MouseEvent event) throws IOException {
+        GameManager.currentLevelCounter = 5;
+        GameManager.getInstance().startLevel(5);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Main.setScene(scene);
+    }@FXML
+    void level6(MouseEvent event) throws IOException {
+        GameManager.currentLevelCounter = 6;
+        GameManager.getInstance().startLevel(6);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         Main.setScene(scene);
     }

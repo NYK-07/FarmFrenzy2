@@ -11,6 +11,11 @@ public class Mission {
         this.productCount = productCount;
     }
 
+    @Override
+    public String toString() {
+        return "- " + product.name() + " " + productCount + "x";
+    }
+
     public MissionProductType getProduct() {
         return product;
     }

@@ -47,8 +47,10 @@ public class GameManager {
         currentWarehouse = new Warehouse();
 
         for(Animal animal : currentLevel.getAnimals()) {
-            if(animal instanceof DomesticAnimal)
-                currentFarm.placeAnimal(animal.getCurrentLocation().getRow(),animal.getCurrentLocation().getCol(),(DomesticAnimal) animal);
+            if(animal instanceof DomesticAnimal domesticAnimal) {
+                domesticAnimal.reset();
+                currentFarm.placeAnimal(animal.getCurrentLocation().getRow(), animal.getCurrentLocation().getCol(), (DomesticAnimal) animal);
+            }
         }
     }
 

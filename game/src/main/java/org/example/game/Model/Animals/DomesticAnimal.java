@@ -66,9 +66,6 @@ public abstract class DomesticAnimal extends  Animal{
                 farm.reserveGrass(grassLocation);
                 targetLocation = grassLocation;
             }
-//            if(getCurrentState() == AnimalState.HUNGRY && targetLocation == null) {
-//                targetLocation = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
-//            }
         }
     }
     private void afterArrive(Farm farm) {
@@ -135,7 +132,14 @@ public abstract class DomesticAnimal extends  Animal{
     }
     protected abstract Product createProduct();
 
-
+    public void reset() {
+        this.hunger = 0;
+        this.production = null;
+        this.targetLocation = null;
+        this.lastProduceTime = System.currentTimeMillis();
+        setCurrentLocation(new Location(firstLocation.getRow(), firstLocation.getCol()));
+        changeState(AnimalState.IDLE);
+    }
 
     public int getHunger() {
         return hunger;

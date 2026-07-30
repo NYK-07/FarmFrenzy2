@@ -17,6 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import org.example.game.Controller.Farm;
 import org.example.game.Controller.GameManager;
+import org.example.game.Database.Repository;
 import org.example.game.Main;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.AnimalState;
@@ -149,6 +150,7 @@ public class FarmGridController {
         gameManager.addCoins(totalSell);
         updateCoinLabel();
         sellAllProducts.clear();
+        sellSingleProducts.clear();
         closeWarehouse();
     }
 
@@ -211,6 +213,7 @@ public class FarmGridController {
 
     @FXML
     void nextLevel(MouseEvent event) throws IOException {
+        Repository.getInstance().setMaxLevel(gameManager.getCurrentLevel().getLevelNumber() + 1);
         loadScene("LevelsMap.fxml");
     }
 
@@ -220,7 +223,6 @@ public class FarmGridController {
     private Map<DomesticAnimal, ImageView> animalImageViews = new HashMap<>();
     private Map<Grass, ImageView> grassImageViews = new HashMap<>();
     private Map<Product, ImageView> productImageViews = new HashMap<>();
-    private Map<Product, Integer> warehouseProducts = new HashMap<>();
     private Timeline gameloop;
     private Timeline timeloop;
     private EggPowderMachine machine;
@@ -289,7 +291,8 @@ public class FarmGridController {
         String sec = String.valueOf(totalSec);
         if(totalMin < 10) {
             min = "0" + totalMin;
-        }else if(totalSec <= 10) {
+        }
+        if(totalSec <= 10) {
             sec = "0" + totalSec;
         }
         totalTimeLabel.setText(min + " : " + sec);
@@ -332,7 +335,8 @@ public class FarmGridController {
         String secc = String.valueOf(sec);
         if(min < 10) {
             minn = "0" + min;
-        }else if(sec < 10) {
+        }
+        if(sec < 10) {
             secc = "0" + sec;
         }
         nowTimeLabel.setText(minn + " : " + secc);
@@ -505,9 +509,9 @@ public class FarmGridController {
         CheckBox singleCheckBox = new CheckBox("One");
         singleCheckBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal) {
-                sellAllProducts.add(product.getClass());
+                sellSingleProducts.add(product);
             } else {
-                sellAllProducts.remove(product.getClass());
+                sellSingleProducts.remove(product);
             }
         });
 

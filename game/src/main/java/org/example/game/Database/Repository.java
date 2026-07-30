@@ -78,7 +78,7 @@ public class Repository {
     }
 
     public void setMaxLevel(int maxLevel) {
-        String cmd = "INSERT INTO info (maxLevel) VALUES (?)";
+        String cmd = "UPDATE info SET maxLevel = ? WHERE ID = 1";
 
         try(Connection con = DatabaseConnection.getConnection()) {
             PreparedStatement s = con.prepareStatement(cmd);

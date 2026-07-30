@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="780.0" prefWidth="1030.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.game.View.ShowMissionController">
+   <children>
+      <ImageView fitHeight="780.0" fitWidth="1030.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/PC%20_%20Computer%20-%20Farm%20Frenzy%202%20-%20Farm%20-%20Background%20(2).png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="627.0" fitWidth="773.0" layoutX="270.0" layoutY="69.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/game_menu.png" />
+         </image>
+      </ImageView>
+      <Label alignment="CENTER" layoutX="419.0" layoutY="147.0" prefHeight="55.0" prefWidth="189.0" text="Missions :" textFill="#63440b">
+         <font>
+            <Font name="System Bold" size="38.0" />
+         </font>
+      </Label>
+      <VBox fx:id="missionVbox" alignment="TOP_CENTER" layoutX="346.0" layoutY="234.0" prefHeight="327.0" prefWidth="315.0" spacing="10.0" />
+      <ImageView fitHeight="61.0" fitWidth="174.0" layoutX="418.0" layoutY="590.0" onMouseClicked="#ok" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../Images/okBTN.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="487.0" layoutY="605.0" text="OK" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="25.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
