@@ -1,10 +1,9 @@
 package org.example.game.Database;
 
+import org.example.game.Exeptions.DatabaseException;
+
 import java.net.ConnectException;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class Repository {
     public static Repository instance;
@@ -25,7 +24,7 @@ public class Repository {
             s.executeUpdate();
 
         } catch (SQLException ex) {
-            System.out.println("cant insert player in DB.");
+            throw new DatabaseException("cant insert player to DB", ex);
         }
     }
 
@@ -55,8 +54,7 @@ public class Repository {
             return true;
 
         } catch (SQLException ex) {
-            System.out.println("cant update your username in DB.");
-            return false;
+            throw new DatabaseException("cant update player from DB", ex);
         }
     }
 
@@ -72,8 +70,7 @@ public class Repository {
             }
             return "user123";
         }catch (SQLException ex) {
-            System.out.println(ex.getMessage());
-            return "user123";
+            throw new DatabaseException("cant select player to DB", ex);
         }
     }
 
@@ -86,7 +83,7 @@ public class Repository {
 
             s.executeUpdate();
         } catch (SQLException ex) {
-            System.out.println("cant insert player maxLevel in DB.");
+            throw new DatabaseException("cant insert player max level to DB", ex);
         }
     }
 
@@ -102,8 +99,7 @@ public class Repository {
             }
             return 0;
         } catch (SQLException ex) {
-            System.out.println("cant select maxLevel of user.");
-            return 0;
+            throw new DatabaseException("cant select player max level from DB", ex);
         }
     }
 }

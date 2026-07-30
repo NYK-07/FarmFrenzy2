@@ -1,5 +1,6 @@
 package org.example.game.Controller;
 
+import org.example.game.Exeptions.InsufficientCoinsException;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.AnimalState;
 import org.example.game.Model.Animals.Chicken;
@@ -58,6 +59,9 @@ public class GameManager {
         currentCoins += amount;
     }
     public void decreaseCoins(int amount) {
+        if(amount > currentCoins) {
+            throw new InsufficientCoinsException("you dint have enogh money!");
+        }
         currentCoins -= amount;
     }
     public void increaseTime() {

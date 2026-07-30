@@ -18,6 +18,7 @@ import javafx.util.Duration;
 import org.example.game.Controller.Farm;
 import org.example.game.Controller.GameManager;
 import org.example.game.Database.Repository;
+import org.example.game.Exeptions.InsufficientCoinsException;
 import org.example.game.Main;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.AnimalState;
@@ -171,7 +172,12 @@ public class FarmGridController {
     void waterwell(MouseEvent event) {
         if(farm.getWaterWell().fullingWaterWell()) {
             wellEpmty.setVisible(false);
-            gameManager.decreaseCoins(19);
+            try {
+                gameManager.decreaseCoins(19);
+            } catch (InsufficientCoinsException ex) {
+                System.out.println(ex.getMessage());
+                return;
+            }
             updateCoinLabel();
         }
     }
@@ -186,7 +192,12 @@ public class FarmGridController {
         Chicken chicken = new Chicken(freeCell);
         farm.placeAnimal(freeCell.getRow(), freeCell.getCol(), chicken);
 
-        gameManager.decreaseCoins(100);
+        try {
+            gameManager.decreaseCoins(100);
+        } catch (InsufficientCoinsException ex) {
+            System.out.println(ex.getMessage());
+            return;
+        }
         updateCoinLabel();
 
         loadNewAnimal(chicken);
@@ -201,14 +212,19 @@ public class FarmGridController {
     void buyEggPowderMachine(MouseEvent event) {
         if(machine != null) return;
 
-        if(gameManager.getCurrentCoins() >= 1) {
+        if(gameManager.getCurrentCoins() >= 150) {
             machine = new EggPowderMachine(farm);
             machine.setLocation(new Location(4, 4));
             EggPowderMachine.setVisible(true);
             EggPowderMachineBanner.setVisible(false);
             machinePrice.setVisible(false);
 
-            gameManager.decreaseCoins(1);
+            try {
+                gameManager.decreaseCoins(150);
+            } catch (InsufficientCoinsException ex) {
+                System.out.println(ex.getMessage());
+                return;
+            }
             updateCoinLabel();
             EggPowderMachine.setOnMouseClicked(e -> feedMachine(machine));
         }
