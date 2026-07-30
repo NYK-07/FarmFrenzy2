@@ -18,27 +18,27 @@
             <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="level2" fitHeight="59.0" fitWidth="61.0" layoutX="412.0" layoutY="634.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="level2" fitHeight="59.0" fitWidth="61.0" layoutX="412.0" layoutY="634.0" onMouseClicked="#level2" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="level3" fitHeight="59.0" fitWidth="61.0" layoutX="451.0" layoutY="676.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="level3" fitHeight="59.0" fitWidth="61.0" layoutX="451.0" layoutY="676.0" onMouseClicked="#level3" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="level4" fitHeight="59.0" fitWidth="61.0" layoutX="515.0" layoutY="637.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="level4" fitHeight="59.0" fitWidth="61.0" layoutX="515.0" layoutY="637.0" onMouseClicked="#level4" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="level5" fitHeight="59.0" fitWidth="61.0" layoutX="568.0" layoutY="591.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="level5" fitHeight="59.0" fitWidth="61.0" layoutX="568.0" layoutY="591.0" onMouseClicked="#level5" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/new_node.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="level6" fitHeight="59.0" fitWidth="61.0" layoutX="625.0" layoutY="545.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="level6" fitHeight="59.0" fitWidth="61.0" layoutX="625.0" layoutY="545.0" onMouseClicked="#level6" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../Images/new_node.png" />
          </image>

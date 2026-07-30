@@ -35,6 +35,33 @@ public class LevelManager {
         level3.addAnimals(new Chicken(new Location(0,0)));
         level3.addAnimals(new Chicken(new Location(1,0)));
         levels.add(level3);
+
+        Level level4 = new Level(4,200,200);
+        level4.addMission(new Mission(MissionProductType.EGG,8));
+        level4.addMission(new Mission(MissionProductType.CHICKEN,4));
+        level4.addMission(new Mission(MissionProductType.EGG_POWDER,4));
+        level4.addAnimals(new Chicken(new Location(0,0)));
+        level4.addAnimals(new Chicken(new Location(1,0)));
+        level4.addAnimals(new Chicken(new Location(3,0)));
+        levels.add(level4);
+
+        Level level5 = new Level(5,250,220);
+        level5.addMission(new Mission(MissionProductType.EGG,10));
+        level5.addMission(new Mission(MissionProductType.CHICKEN,5));
+        level5.addMission(new Mission(MissionProductType.EGG_POWDER,6));
+        level5.addAnimals(new Chicken(new Location(0,0)));
+        level5.addAnimals(new Chicken(new Location(1,0)));
+        level5.addAnimals(new Chicken(new Location(3,0)));
+        levels.add(level5);
+
+        Level level6 = new Level(6,300,250);
+        level6.addMission(new Mission(MissionProductType.EGG,12));
+        level6.addMission(new Mission(MissionProductType.CHICKEN,6));
+        level6.addMission(new Mission(MissionProductType.EGG_POWDER,8));
+        level6.addAnimals(new Chicken(new Location(0,0)));
+        level6.addAnimals(new Chicken(new Location(1,0)));
+        level6.addAnimals(new Chicken(new Location(3,0)));
+        levels.add(level6);
     }
 
     public Level getLevel(int levelNum) {

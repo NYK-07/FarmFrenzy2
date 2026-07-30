@@ -60,6 +60,8 @@ public class FarmGridController {
     @FXML
     private ImageView silverIcon;
     @FXML
+    private ImageView wellEpmty;
+    @FXML
     private AnchorPane pane;
     @FXML
     private AnchorPane menuPane;
@@ -168,6 +170,7 @@ public class FarmGridController {
     @FXML
     void waterwell(MouseEvent event) {
         if(farm.getWaterWell().fullingWaterWell()) {
+            wellEpmty.setVisible(false);
             gameManager.decreaseCoins(19);
             updateCoinLabel();
         }
@@ -410,15 +413,13 @@ public class FarmGridController {
                 loadGrassAt(row,col);
             }
             if(farm.getWaterWell().isEmpty()) {
+                wellEpmty.setVisible(true);
                 FadeTransition fade = new FadeTransition(Duration.seconds(3),arrow);
                 fade.setFromValue(1);
                 fade.setToValue(0);
                 fade.play();
             }
         }
-//        else {
-//            collectProductAt(row,col);
-//        }
     }
 
     private void loadGrassAt(int row, int col) {
