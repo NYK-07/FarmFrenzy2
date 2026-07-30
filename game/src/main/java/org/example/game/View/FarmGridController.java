@@ -49,17 +49,23 @@ public class FarmGridController {
     @FXML
     private Label machinePrice;
     @FXML
+    private Label winLabel;
+    @FXML
     private ImageView arrow;
     @FXML
     private ImageView EggPowderMachine;
     @FXML
     private ImageView EggPowderMachineBanner;
     @FXML
+    private ImageView silverIcon;
+    @FXML
     private AnchorPane pane;
     @FXML
     private AnchorPane menuPane;
     @FXML
     private AnchorPane warehousePane;
+    @FXML
+    private AnchorPane winnerPane;
 
     @FXML
     void menuBTN(MouseEvent event) {
@@ -203,6 +209,10 @@ public class FarmGridController {
         }
     }
 
+    @FXML
+    void nextLevel(MouseEvent event) throws IOException {
+        loadScene("LevelsMap.fxml");
+    }
 
     private GameManager gameManager;
 
@@ -286,14 +296,12 @@ public class FarmGridController {
     }
     private void TimeLoop() {
         timeloop = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
-            gameManager.decreaseTime();
+            gameManager.increaseTime();
             updateTimerLabel();
 
-//            if(gameManager.win()) {
-//                endLevel(true);
-//            }else if(gameManager.getCurrentTime() <= 0) {
-//                endLevel(false);
-//            }
+            if(gameManager.win()) {
+                endLevel(true);
+            }
         }));
         timeloop.setCycleCount(Timeline.INDEFINITE);
         timeloop.play();
@@ -301,7 +309,20 @@ public class FarmGridController {
     private void endLevel(boolean won) {
         gameloop.stop();
         timeloop.stop();
-        //باید صفحه برنده شدن بازی رو بزارم اینحا احتمالا
+        if(machine != null){
+            machine.shutdown();
+        }
+
+        winnerPane.setVisible(true);
+        winnerPane.toFront();
+        boolean gold = gameManager.isGold();
+        String rank = gold ? "GOLD" : "SILVER";
+
+        if(!gold) {
+            silverIcon.setVisible(true);
+        }
+
+        winLabel.setText("Congratulation!\nYou Finished This Level.\n-Rank : "+rank);
     }
     private void updateTimerLabel() {
         int total = gameManager.getCurrentTime();

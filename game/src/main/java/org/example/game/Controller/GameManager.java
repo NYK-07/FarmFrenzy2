@@ -1,6 +1,5 @@
 package org.example.game.Controller;
 
-import org.example.game.Database.DatabaseConnection;
 import org.example.game.Model.Animals.Animal;
 import org.example.game.Model.Animals.AnimalState;
 import org.example.game.Model.Animals.Chicken;
@@ -43,7 +42,7 @@ public class GameManager {
         if(currentLevel == null) return;
 
         currentCoins = currentLevel.getStartCoins();
-        currentTime = currentLevel.getTime();
+        currentTime = 0;
         currentFarm = new Farm();
         currentWarehouse = new Warehouse();
 
@@ -59,10 +58,8 @@ public class GameManager {
     public void decreaseCoins(int amount) {
         currentCoins -= amount;
     }
-    public void decreaseTime() {
-        if(currentTime > 0) {
-            currentTime--;
-        }
+    public void increaseTime() {
+            currentTime++;
     }
     public boolean win() {
         if(currentLevel == null) return false;
@@ -73,6 +70,10 @@ public class GameManager {
             }
         }
         return true;
+    }
+    public boolean isGold() {
+        if(currentLevel == null) return false;
+        return currentTime <= currentLevel.getTime();
     }
     private boolean isMissionCompleted(Mission mission) {
         switch(mission.getProduct()) {

@@ -158,5 +158,39 @@
             <Image url="@../../../Images/EggPowderMachine.png" />
          </image>
       </ImageView>
+      <AnchorPane fx:id="winnerPane" layoutX="280.0" layoutY="95.0" prefHeight="434.0" prefWidth="418.0" visible="false">
+         <children>
+            <ImageView fitHeight="536.0" fitWidth="466.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../Images/game_menu.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="119.0" fitWidth="230.0" layoutX="96.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../Images/aim_gold.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="62.0" fitWidth="174.0" layoutX="119.0" layoutY="417.0" onMouseClicked="#nextLevel" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../Images/okBTN.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="193.0" layoutY="436.0" text="OK" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="winLabel" alignment="CENTER" layoutX="61.0" layoutY="193.0" prefHeight="149.0" prefWidth="290.0" text="Level Finished - Rank : " textFill="#694b05">
+               <font>
+                  <Font name="System Bold" size="23.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="silverIcon" fitHeight="150.0" fitWidth="230.0" layoutX="91.0" layoutY="37.0" pickOnBounds="true" preserveRatio="true" visible="false">
+               <image>
+                  <Image url="@../../../Images/aim_silver.png" />
+               </image>
+            </ImageView>
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>
