@@ -5,7 +5,7 @@ import org.example.game.Model.Products.Egg;
 import org.example.game.Model.Products.Product;
 
 public class Chicken extends DomesticAnimal {
-    private static final int movementSpeed = 10;
+    private static final int movementSpeed = 5;
     private static final String picture = "/Images/Chicken.png";
 
     public Chicken(Location firstLocation) {

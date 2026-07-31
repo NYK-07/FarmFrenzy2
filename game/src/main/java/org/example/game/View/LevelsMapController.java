@@ -33,8 +33,10 @@ public class LevelsMapController {
     @FXML
     private ImageView level6;
 
+    Manager manager = Manager.getInstance();
     @FXML
     void goBackMenu(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         Manager.getInstance().stopGameMusic();
         Manager.getInstance().playBackgroundMusic();
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Home.fxml"));
@@ -44,6 +46,7 @@ public class LevelsMapController {
 
     @FXML
     void level1(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         GameManager.currentLevelCounter = 1;
         GameManager.getInstance().startLevel(1);
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
@@ -52,6 +55,7 @@ public class LevelsMapController {
     }
     @FXML
     void level2(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         GameManager.currentLevelCounter = 2;
         GameManager.getInstance().startLevel(2);
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
@@ -59,6 +63,7 @@ public class LevelsMapController {
         Main.setScene(scene);
     }@FXML
     void level3(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         GameManager.currentLevelCounter = 3;
         GameManager.getInstance().startLevel(3);
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
@@ -66,6 +71,7 @@ public class LevelsMapController {
         Main.setScene(scene);
     }@FXML
     void level4(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         GameManager.currentLevelCounter = 4;
         GameManager.getInstance().startLevel(4);
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
@@ -73,6 +79,7 @@ public class LevelsMapController {
         Main.setScene(scene);
     }@FXML
     void level5(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         GameManager.currentLevelCounter = 5;
         GameManager.getInstance().startLevel(5);
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));
@@ -80,6 +87,7 @@ public class LevelsMapController {
         Main.setScene(scene);
     }@FXML
     void level6(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         GameManager.currentLevelCounter = 6;
         GameManager.getInstance().startLevel(6);
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ShowMission.fxml"));

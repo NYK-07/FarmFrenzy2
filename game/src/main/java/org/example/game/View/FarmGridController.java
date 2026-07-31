@@ -17,6 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 import org.example.game.Controller.Farm;
 import org.example.game.Controller.GameManager;
+import org.example.game.Controller.Manager;
 import org.example.game.Database.Repository;
 import org.example.game.Exeptions.InsufficientCoinsException;
 import org.example.game.Main;
@@ -71,8 +72,10 @@ public class FarmGridController {
     @FXML
     private AnchorPane winnerPane;
 
+    Manager manager = Manager.getInstance();
     @FXML
     void menuBTN(MouseEvent event) {
+        manager.play_click_sound();
         menuPane.setVisible(true);
         menuPane.toFront();
 
@@ -81,6 +84,7 @@ public class FarmGridController {
     }
     @FXML
     void menuContinue(MouseEvent event) {
+        manager.play_click_sound();
         menuPane.setVisible(false);
 
         if (gameloop != null) gameloop.play();
@@ -89,6 +93,7 @@ public class FarmGridController {
 
     @FXML
     void menuMainmenu(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         if (gameloop != null) gameloop.stop();
         if (timeloop != null) timeloop.stop();
         if (machine != null) machine.shutdown();
@@ -97,6 +102,7 @@ public class FarmGridController {
 
     @FXML
     void menuMap(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         if (gameloop != null) gameloop.stop();
         if (timeloop != null) timeloop.stop();
         if (machine != null) machine.shutdown();
@@ -105,6 +111,7 @@ public class FarmGridController {
 
     @FXML
     void menuRestart(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         if (gameloop != null) gameloop.stop();
         if (timeloop != null) timeloop.stop();
         if (machine != null) machine.shutdown();
@@ -119,6 +126,7 @@ public class FarmGridController {
 
     @FXML
     void warehouse(MouseEvent event) {
+        manager.play_click_sound();
         warehousePane.setVisible(true);
         warehousePane.toFront();
         if(gameloop != null) gameloop.pause();
@@ -132,6 +140,7 @@ public class FarmGridController {
     private Set<Class<? extends Product>> sellAllProducts = new HashSet<>();
     @FXML
     void saveWarehouse(MouseEvent event) {
+        manager.play_click_sound();
         int totalSell = 0;
 
         for (Product product : sellSingleProducts) {
@@ -159,6 +168,7 @@ public class FarmGridController {
 
     @FXML
     void cancelWarehouse(MouseEvent event) {
+        manager.play_click_sound();
         closeWarehouse();
     }
     private void closeWarehouse() {
@@ -170,6 +180,7 @@ public class FarmGridController {
 
     @FXML
     void waterwell(MouseEvent event) {
+        manager.play_click_sound();
         if(farm.getWaterWell().fullingWaterWell()) {
             wellEpmty.setVisible(false);
             try {
@@ -184,6 +195,7 @@ public class FarmGridController {
 
     @FXML
     void addChicken(MouseEvent event) {
+        manager.play_click_sound();
         if (gameManager.getCurrentCoins() < 100) return;
 
         Location freeCell = farm.findEmptyBorderCell();
@@ -210,6 +222,7 @@ public class FarmGridController {
 
     @FXML
     void buyEggPowderMachine(MouseEvent event) {
+        manager.play_click_sound();
         if(machine != null) return;
 
         if(gameManager.getCurrentCoins() >= 150) {
@@ -232,6 +245,7 @@ public class FarmGridController {
 
     @FXML
     void nextLevel(MouseEvent event) throws IOException {
+        manager.play_click_sound();
         Repository.getInstance().setMaxLevel(gameManager.getCurrentLevel().getLevelNumber() + 1);
         loadScene("LevelsMap.fxml");
     }
@@ -288,7 +302,6 @@ public class FarmGridController {
         pane.getChildren().add(image);
         animalImageViews.put(animal, image);
     }
-
     private void loadProduct(Product product, int row, int col) {
         ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
         image.setFitWidth(40);
@@ -514,9 +527,7 @@ public class FarmGridController {
         Product product = entry.getValue().get(0);
         int count = entry.getValue().size();
 
-        ImageView image = new ImageView(
-                new Image(getClass().getResource(product.getPicture()).toExternalForm())
-        );
+        ImageView image = new ImageView(new Image(getClass().getResource(product.getPicture()).toExternalForm()));
         image.setFitWidth(35);
         image.setFitHeight(35);
 

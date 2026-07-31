@@ -12,7 +12,8 @@ public abstract class DomesticAnimal extends  Animal{
     private Location targetLocation;
     private static final long productionTime = 10000;
     private long lastProduceTime = System.currentTimeMillis();
-    private int feedCounter = 0;
+    private static final int eatingTime = 5;
+    private int eatingRemain = 0;
 
     public DomesticAnimal(String name, double movementSpeed, String picture, Location firstLocation) {
         super(name, movementSpeed, picture, firstLocation);
@@ -24,6 +25,13 @@ public abstract class DomesticAnimal extends  Animal{
     @Override
     public void move(Farm farm) {
         if (getCurrentState() == AnimalState.DEAD) return;
+        if (getCurrentState() == AnimalState.EATING) {
+            if (eatingRemain > 0) {
+                eatingRemain--;
+                return;
+            }
+            targetLocation = firstLocation;
+        }
         updateHunger(farm);
         if (getCurrentState() == AnimalState.DEAD) return;
         if (targetLocation == null) {
@@ -78,7 +86,8 @@ public abstract class DomesticAnimal extends  Animal{
                 if(grass.isDead()) {
                     farm.removeGrass(targetLocation.getRow(),targetLocation.getCol());
                 }
-                targetLocation = firstLocation;
+                eatingRemain = eatingTime;
+                targetLocation = null;
             }else {
                 Location newTarget = farm.findNearestGrass(getCurrentLocation().getRow(), getCurrentLocation().getCol());
                 if (newTarget != null) {
