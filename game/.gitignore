@@ -37,3 +37,18 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
+### Java ###
+*.class
+hs_err_pid*
+replay_pid*
+
+### Logs ###
+*.log
+
+### OS ###
+Thumbs.db
